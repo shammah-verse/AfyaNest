@@ -1,0 +1,1 @@
+1. [x] Create TODO.md&#10;2. [x] Edit src/Components/UI/Button.tsx to fix JSX syntax&#10;3. [ ] Test with `npm run dev` and verify no build errors&#10;4. [ ] Update TODO.md with completion&#10;5. [ ] Attempt completion
