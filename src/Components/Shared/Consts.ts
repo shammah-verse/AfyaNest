@@ -25,7 +25,7 @@ import user3 from '@/assets/Images/Users/user3.jpg';
 
 import logo from '@/assets/Images/Logo.png';
 
-export const links = ['Home', 'Specialties', 'Services', 'Reviews'];
+export const links = ['Home', 'Specialists', 'Services', 'Reviews'];
 
 export const descNums = [
   {

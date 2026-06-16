@@ -4,7 +4,7 @@ import Doctor from './Doctor';
 
 const Doctors = () => {
   return (
-    <SectionWrapper id="specialties">
+    <SectionWrapper id="specialists">
       <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] text-center mb-10 font-outfit">
         {DoctorsData.heading}
       </h2>

@@ -1,6 +1,6 @@
 export enum SelectedPage {
   Home = 'home',
-  Specialties = 'specialties',
+  Specialists = 'specialists',
   Services = 'services',
   Reviews = 'reviews',
 }
