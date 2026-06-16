@@ -55,7 +55,7 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
       )}
       {!isAboveMediumScreens && (
         <button 
-          className="relative p-2 rounded-lg bg-gray-100/50 hover:bg-gray-200/50 transition-colors"
+          className="relative p-2 rounded-lg bg-gray-100/50 hover:bg-gray-200/50 active:scale-95 transition-all duration-200"
           onClick={() => setIsMenuToggled((prev) => !prev)}
         >
           {isMenuToggled ? (

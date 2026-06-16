@@ -86,7 +86,7 @@ const ChatbotButton = () => {
     <>
       <button
         onClick={toggleChat}
-        className="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-[100] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-[#0F172A] text-[#00B4D8] rounded-full shadow-2xl hover:bg-[#1E293B] hover:shadow-2xl transition-all duration-300 border-2 border-[#00B4D8]"
+        className="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-[100] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-[#0F172A] text-[#00B4D8] rounded-full shadow-2xl hover:bg-[#1E293B] hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-[#00B4D8]"
         style={{
           animation: 'chatBounce 3s infinite ease-in-out',
         }}
@@ -156,7 +156,7 @@ const ChatbotButton = () => {
             <button 
               onClick={handleSendMessage}
               disabled={!inputText.trim() || isLoading}
-              className={`bg-[#00B4D8] text-white p-2 rounded-lg transition-colors ${!inputText.trim() || isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0096b4]'}`}
+              className={`bg-[#00B4D8] text-white p-2 rounded-lg transition-all active:scale-95 ${!inputText.trim() || isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0096b4]'}`}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
