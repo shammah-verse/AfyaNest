@@ -35,7 +35,7 @@ const Home = () => {
         </div>
 
         {/* Content Layout */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-start justify-center text-left pt-24 sm:pt-32 md:pt-40">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-start justify-center text-left pt-20 sm:pt-24 md:pt-28">
           <div className="max-w-2xl" data-aos="fade-up" data-aos-duration="1000">
             
             <div className="inline-flex items-center space-x-2 bg-[#00B4D8]/20 text-[#90E0EF] px-4 py-2 rounded-full mb-6 text-sm font-semibold border border-[#00B4D8]/30">

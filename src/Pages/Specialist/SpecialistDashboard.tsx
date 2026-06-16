@@ -28,6 +28,7 @@ const SpecialistDashboard = () => {
             description: 'Looking for a compassionate specialist to assist with daily living activities for my elderly mother. Requires mobility assistance and medication reminders.',
             serviceType: 'ELDERLY_CARE',
             location: 'Nairobi, Westlands',
+            imageUrl: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 86400000).toISOString(),
             endDate: new Date(Date.now() + 7 * 86400000).toISOString(),
             hourlyRate: 15.00,
@@ -43,6 +44,7 @@ const SpecialistDashboard = () => {
             description: 'Registered nurse needed for post-operative wound care and monitoring. 4 hours a day for two weeks.',
             serviceType: 'NURSING',
             location: 'Mombasa, Nyali',
+            imageUrl: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 2 * 86400000).toISOString(),
             endDate: new Date(Date.now() + 16 * 86400000).toISOString(),
             hourlyRate: 25.50,
@@ -58,6 +60,7 @@ const SpecialistDashboard = () => {
             description: 'Need help with meal preparation, light housekeeping, and companionship.',
             serviceType: 'HOMECARE',
             location: 'Nakuru, CBD',
+            imageUrl: 'https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 5 * 86400000).toISOString(),
             endDate: new Date(Date.now() + 30 * 86400000).toISOString(),
             hourlyRate: 10.00,
@@ -73,6 +76,7 @@ const SpecialistDashboard = () => {
             description: 'Looking for an experienced pediatric nurse to assist with overnight care for a recovering 5-year old.',
             serviceType: 'NURSING',
             location: 'Nairobi, Karen',
+            imageUrl: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 3 * 86400000).toISOString(),
             endDate: new Date(Date.now() + 10 * 86400000).toISOString(),
             hourlyRate: 35.00,
@@ -88,6 +92,7 @@ const SpecialistDashboard = () => {
             description: 'Seeking a patient and experienced caregiver for a senior with early-stage dementia. Required 3 days a week.',
             serviceType: 'ELDERLY_CARE',
             location: 'Kisumu, Milimani',
+            imageUrl: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 14 * 86400000).toISOString(),
             endDate: new Date(Date.now() + 60 * 86400000).toISOString(),
             hourlyRate: 18.00,
@@ -103,6 +108,7 @@ const SpecialistDashboard = () => {
             description: 'Need a caregiver to assist with daily mobility exercises and basic physical therapy routines post-accident.',
             serviceType: 'HOMECARE',
             location: 'Nairobi, Kilimani',
+            imageUrl: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=600&auto=format&fit=crop',
             startDate: new Date(Date.now() + 1 * 86400000).toISOString(),
             endDate: new Date(Date.now() + 21 * 86400000).toISOString(),
             hourlyRate: 20.00,
@@ -111,7 +117,7 @@ const SpecialistDashboard = () => {
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
           }
-        ] as JobPosting[];
+        ] as unknown as JobPosting[];
       }
     },
   });
@@ -192,17 +198,27 @@ const SpecialistDashboard = () => {
             return (
               <div
                 key={job.id}
-                className={`bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow overflow-hidden ${
+                className={`bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex flex-col overflow-hidden border border-gray-100 ${
                   isLocked ? 'backdrop-blur-sm opacity-50 cursor-not-allowed' : ''
                 }`}
                 style={isLocked ? { backgroundColor: 'rgba(255, 255, 255, 0.9)' } : {}}
               >
+                {/* Card Image */}
+                <div className="h-48 w-full overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+                  <img src={(job as any).imageUrl} alt={job.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                  <div className="absolute bottom-4 left-4 z-20">
+                    <span className="px-3 py-1 bg-[#00B4D8] text-white text-xs font-bold rounded-full shadow-lg">
+                      {job.serviceType.replace('_', ' ')}
+                    </span>
+                  </div>
+                </div>
+
                 {/* Card Content */}
-                <div className="p-6">
+                <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{job.title}</h3>
-                      <p className="text-sm text-gray-600">{job.serviceType}</p>
+                      <h3 className="text-xl font-bold text-gray-900 font-outfit line-clamp-1">{job.title}</h3>
                     </div>
                     {!isLocked && job.applicants?.length > 0 && (
                       <div className="flex items-center text-yellow-500">
@@ -235,22 +251,24 @@ const SpecialistDashboard = () => {
                   </div>
 
                   {/* Action Button or Lock Icon */}
-                  {isLocked ? (
-                    <button
-                      onClick={handleUpgrade}
-                      className="w-full py-2 px-4 bg-secondary/20 text-primary rounded-lg font-medium hover:bg-secondary/30 transition-colors flex items-center justify-center"
-                    >
-                      <LockClosedIcon className="w-4 h-4 mr-2" />
-                      Unlock with Premium
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => handleApplyJob(job.id)}
-                      className="w-full py-2 px-4 bg-primary text-white rounded-lg font-medium hover:bg-[#158ace] transition-colors"
-                    >
-                      Apply Now
-                    </button>
-                  )}
+                  <div className="mt-auto">
+                    {isLocked ? (
+                      <button
+                        onClick={handleUpgrade}
+                        className="w-full py-3 px-4 bg-secondary/20 text-primary rounded-xl font-bold hover:bg-secondary/30 transition-colors flex items-center justify-center shadow-sm"
+                      >
+                        <LockClosedIcon className="w-5 h-5 mr-2" />
+                        Unlock with Premium
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => handleApplyJob(job.id)}
+                        className="w-full py-3 px-4 bg-gradient-to-r from-[#00B4D8] to-[#0077b6] text-white rounded-xl font-bold hover:from-[#0077b6] hover:to-[#023e8a] transition-all transform hover:-translate-y-0.5 shadow-md"
+                      >
+                        Apply Now
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             );

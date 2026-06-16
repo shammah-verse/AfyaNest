@@ -22,7 +22,8 @@ const ClientDashboard = () => {
               patientName: 'John Doe',
               patientAge: 75,
               medicalCondition: 'Arthritis',
-              mobilityLevel: 'PARTIALLY_MOBILE'
+              mobilityLevel: 'PARTIALLY_MOBILE',
+              imageUrl: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=600&auto=format&fit=crop'
             },
             step2: {
               serviceType: 'HOMECARE',
@@ -50,7 +51,8 @@ const ClientDashboard = () => {
               patientName: 'Jane Doe',
               patientAge: 68,
               medicalCondition: 'Post-Op Recovery',
-              mobilityLevel: 'IMMOBILE'
+              mobilityLevel: 'IMMOBILE',
+              imageUrl: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=600&auto=format&fit=crop'
             },
             step2: {
               serviceType: 'NURSING',
@@ -71,7 +73,7 @@ const ClientDashboard = () => {
             createdAt: new Date(Date.now() - 6 * 86400000).toISOString(),
             updatedAt: new Date().toISOString(),
           }
-        ] as CareRequest[];
+        ] as unknown as CareRequest[];
       }
     },
   });
@@ -119,31 +121,41 @@ const ClientDashboard = () => {
       {requests && requests.length > 0 && (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {requests.map((req) => (
-            <div key={req.id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6 border border-gray-50">
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900">{req.step2.serviceType.replace('_', ' ')}</h3>
-                  <p className="text-sm text-gray-500">For {req.step1.patientName} ({req.step1.patientAge} yrs)</p>
-                </div>
-                {getStatusBadge(req.status)}
-              </div>
+            <div key={req.id} className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex flex-col overflow-hidden border border-gray-100">
               
-              <div className="space-y-3 mb-6">
-                <div className="flex items-center text-sm text-gray-600">
-                  <strong className="mr-2">Condition:</strong> {req.step1.medicalCondition}
+              <div className="h-40 w-full overflow-hidden relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+                <img src={(req.step1 as any).imageUrl || 'https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=600'} alt={req.step1.patientName} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                <div className="absolute bottom-3 left-4 z-20">
+                  <span className="text-white font-bold text-lg">{req.step2.serviceType.replace('_', ' ')}</span>
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <strong className="mr-2">Schedule:</strong> {req.step2.requiredHoursPerDay} hrs/day ({req.step2.schedule})
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <strong className="mr-2">Location:</strong> {req.step3.city}
+                <div className="absolute top-3 right-4 z-20">
+                  {getStatusBadge(req.status)}
                 </div>
               </div>
-              
-              <div className="pt-4 border-t border-gray-100">
-                <button className="w-full py-2 text-primary font-semibold hover:bg-primary/5 rounded-lg transition-colors">
-                  View Details
-                </button>
+
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <h3 className="text-xl font-bold text-gray-900 font-outfit">{req.step1.patientName} <span className="text-sm font-normal text-gray-500">({req.step1.patientAge} yrs)</span></h3>
+                </div>
+                
+                <div className="space-y-3 mb-6 flex-1">
+                  <div className="flex items-center text-sm text-gray-600">
+                    <strong className="mr-2">Condition:</strong> {req.step1.medicalCondition}
+                  </div>
+                  <div className="flex items-center text-sm text-gray-600">
+                    <strong className="mr-2">Schedule:</strong> {req.step2.requiredHoursPerDay} hrs/day ({req.step2.schedule})
+                  </div>
+                  <div className="flex items-center text-sm text-gray-600">
+                    <strong className="mr-2">Location:</strong> {req.step3.city}
+                  </div>
+                </div>
+                
+                <div className="pt-4 mt-auto">
+                  <button className="w-full py-3 bg-gradient-to-r from-[#00B4D8] to-[#0077b6] text-white font-bold rounded-xl hover:from-[#0077b6] hover:to-[#023e8a] transition-all transform hover:-translate-y-0.5 shadow-md">
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
           ))}
