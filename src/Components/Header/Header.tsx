@@ -1,4 +1,5 @@
 import Logo from '@/assets/Images/Logo.png';
+import { Link } from 'react-router-dom';
 import NavBar from './NavBar';
 import { useState, useEffect } from 'react';
 import { SelectedPage } from '@/Components/Shared/Types';
@@ -28,10 +29,10 @@ const Header = () => {
         isTopOfPage ? 'bg-transparent py-6' : 'bg-white/80 backdrop-blur-md shadow-sm py-4'
       } transition-all duration-300 fixed top-0 z-30 w-full px-4 md:px-16`}
     >
-      <div className="flex items-center gap-2 sm:gap-3">
+      <Link to="/" className="flex items-center gap-2 sm:gap-3 cursor-pointer hover:opacity-80 transition-opacity">
         <img className="w-8 sm:w-12 md:w-14" src={Logo} alt="Logo" />
         <span className="hidden sm:inline font-bold text-lg sm:text-xl md:text-2xl bg-gradient-to-r from-primary to-primaryDark bg-clip-text text-transparent">AfyaNest</span>
-      </div>
+      </Link>
       <NavBar
         flexBetween={flexBetween}
         selectedPage={selectedPage}
