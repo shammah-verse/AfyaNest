@@ -19,7 +19,7 @@ const Services = () => {
     <SectionWrapper id="services">
       <h2 className="text-4xl font-bold text-center mb-10" data-aos="fade-down">Services</h2>
       <div className=" flex flex-col justify-between lg:flex-row gap-10 lg:gap-5">
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
           {ServicesData?.map((service, index) => (
             <Service
               key={index}
