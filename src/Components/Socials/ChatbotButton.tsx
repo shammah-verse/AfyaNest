@@ -86,7 +86,7 @@ const ChatbotButton = () => {
     <>
       <button
         onClick={toggleChat}
-        className="fixed bottom-6 right-6 z-[100] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-[#0F172A] text-[#00B4D8] rounded-full shadow-2xl hover:bg-[#1E293B] hover:shadow-2xl transition-all duration-300 border-2 border-[#00B4D8]"
+        className="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-[100] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-[#0F172A] text-[#00B4D8] rounded-full shadow-2xl hover:bg-[#1E293B] hover:shadow-2xl transition-all duration-300 border-2 border-[#00B4D8]"
         style={{
           animation: 'chatBounce 3s infinite ease-in-out',
         }}
@@ -106,7 +106,7 @@ const ChatbotButton = () => {
 
       {/* Placeholder Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-40 right-6 z-[101] w-80 sm:w-96 h-[400px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5">
+        <div className="fixed bottom-40 sm:bottom-24 right-4 sm:right-6 z-[101] w-[calc(100vw-2rem)] sm:w-96 max-w-[400px] h-[400px] max-h-[70vh] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5">
           <div className="bg-gradient-to-r from-brand to-brandLight p-4 flex justify-between items-center text-white">
             <div className="flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 fill-current" viewBox="0 0 16 16">
