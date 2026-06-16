@@ -1,6 +1,7 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
 import { ArrowLeftOnRectangleIcon } from '@heroicons/react/24/outline';
+import ChatbotButton from '@/Components/Socials/ChatbotButton';
 
 const ClientLayout = () => {
   const navigate = useNavigate();
@@ -62,6 +63,8 @@ const ClientLayout = () => {
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <Outlet />
       </div>
+
+      <ChatbotButton />
     </div>
   );
 };

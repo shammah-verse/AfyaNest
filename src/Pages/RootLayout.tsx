@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import Header from '@/Components/Header/Header';
 import Footer from '@/Components/Footer/Footer';
 import WhatsAppButton from '@/Components/Socials/WhatsAppButton';
+import ChatbotButton from '@/Components/Socials/ChatbotButton';
 import useAOS from '@/Hooks/useAOS';
 
 const RootLayout = () => {
@@ -15,6 +16,7 @@ const RootLayout = () => {
       </main>
       <Footer />
       <WhatsAppButton />
+      <ChatbotButton />
     </div>
   );
 };
