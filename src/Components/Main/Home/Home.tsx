@@ -1,5 +1,6 @@
 import DescNums from './DescNums';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
   const [offsetY, setOffsetY] = useState(0);
@@ -53,12 +54,12 @@ const Home = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-start">
-              <a href="/request-care" className="px-8 py-4 bg-[#00B4D8] text-white font-bold rounded-full shadow-lg hover:bg-[#0077B6] hover:-translate-y-1 hover:shadow-xl active:scale-95 transition-all duration-300 text-center flex items-center justify-center">
+              <Link to="/request-care" className="px-8 py-4 bg-[#00B4D8] text-white font-bold rounded-full shadow-lg hover:bg-[#0077B6] hover:-translate-y-1 hover:shadow-xl active:scale-95 transition-all duration-300 text-center flex items-center justify-center">
                 Request Care
-              </a>
-              <a href="/register" className="px-8 py-4 bg-white/10 text-white backdrop-blur-md font-bold rounded-full shadow-lg border border-white/20 hover:bg-white/20 hover:-translate-y-1 hover:shadow-xl active:scale-95 transition-all duration-300 text-center flex items-center justify-center">
+              </Link>
+              <Link to="/register" className="px-8 py-4 bg-white/10 text-white backdrop-blur-md font-bold rounded-full shadow-lg border border-white/20 hover:bg-white/20 hover:-translate-y-1 hover:shadow-xl active:scale-95 transition-all duration-300 text-center flex items-center justify-center">
                 Join as a Specialist
-              </a>
+              </Link>
             </div>
           </div>
         </div>
