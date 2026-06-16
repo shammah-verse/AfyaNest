@@ -120,6 +120,6 @@ export const router = createBrowserRouter(
     },
   ],
   {
-    basename: '/Hospital-Website',
+    basename: '/',
   }
 );
