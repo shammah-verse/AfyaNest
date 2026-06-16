@@ -4,11 +4,11 @@ import Doctor from './Doctor';
 
 const Doctors = () => {
   return (
-    <SectionWrapper id="doctors">
-      <h3 className="text-4xl font-bold text-center mb-20" data-aos="fade-down">
+    <SectionWrapper id="specialties">
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] text-center mb-10 font-outfit">
         {DoctorsData.heading}
-      </h3>
-      <div className="flex justify-between gap-10 overflow-auto px-5 md:p-0">
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {DoctorsData.doctors.map((doctor, index) => (
           <Doctor key={index} doc={doctor} />
         ))}

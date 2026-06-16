@@ -1,44 +1,52 @@
-import Button from '@/Components/UI/Button';
 import DescNums from './DescNums';
 
 const Home = () => {
   return (
     <>
-      {/* 1. Fullscreen Hero Section - Full Bleed Override */}
-      <section className="w-[100vw] relative left-1/2 -translate-x-1/2 min-h-screen min-h-[100dvh] overflow-hidden flex items-center justify-center pt-16 md:pt-0">
+      {/* 1. Fullscreen Hero Section */}
+      <section className="relative w-full min-h-[100dvh] flex items-center justify-center pt-20 pb-16 md:pt-0 overflow-hidden bg-brand">
         
-        {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute top-0 left-0 w-full h-full object-cover z-0"
-        >
-          <source src="/heroVideo.mp4" type="video/mp4" />
-        </video>
-
-        {/* Overlay for better mobile visibility */}
-        <div className="absolute inset-0 bg-white/50 sm:bg-white/40 md:bg-white/35 z-10 pointer-events-none"></div>
+        {/* Background Video with gradient overlay */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover"
+          >
+            <source src="/heroVideo.mp4" type="video/mp4" />
+          </video>
+          {/* Modern gradient overlay for better text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-brand/90 via-brand/70 to-transparent"></div>
+        </div>
 
         {/* Content Layout */}
-        {/* Added mx-auto and max-w-7xl here to keep text aligned with the navbar above it */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex items-center justify-start">
-          <div className="max-w-sm md:max-w-md lg:max-w-2xl tracking-wider md:tracking-normal text-left" data-aos="fade-right" data-aos-duration="1000">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-start justify-center text-left">
+          <div className="max-w-2xl" data-aos="fade-up" data-aos-duration="1000">
             
-            <h1 className="text-3xl sm:text-4xl lg:text-7xl font-extrabold text-[#2c4c7c] drop-shadow-lg">
-              Compassionate care, at your doorstep.
+            <div className="inline-flex items-center space-x-2 bg-[#00B4D8]/20 text-[#90E0EF] px-4 py-2 rounded-full mb-6 text-sm font-semibold border border-[#00B4D8]/30">
+              <span className="w-2 h-2 rounded-full bg-[#00B4D8] animate-pulse"></span>
+              <span>Professional Care, Delivered</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white leading-tight font-outfit mb-6">
+              Compassionate care, <span className="text-[#00B4D8]">at your doorstep.</span>
             </h1>
             
-            <p className="text-base sm:text-lg lg:text-xl my-10 text-[#2c4c7c] font-semibold drop-shadow-md">
+            <p className="text-lg sm:text-xl text-gray-200 font-inter mb-10 leading-relaxed max-w-xl">
               AfyaNest connects families with verified nurses and caregivers for personalized, trustworthy in-home health support.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-row flex-wrap gap-3 sm:gap-4 justify-start">
-              <Button href="/request-care">Request Care</Button>
-              <Button href="/register">Join as a Specialist</Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-start">
+              <a href="/request-care" className="px-8 py-4 bg-[#00B4D8] text-white font-bold rounded-xl shadow-lg hover:bg-[#0077B6] transition-all duration-300 text-center flex items-center justify-center">
+                Request Care
+              </a>
+              <a href="/register" className="px-8 py-4 bg-white/10 text-white backdrop-blur-md font-bold rounded-xl shadow-lg border border-white/20 hover:bg-white/20 transition-all duration-300 text-center flex items-center justify-center">
+                Join as a Specialist
+              </a>
             </div>
           </div>
         </div>

@@ -9,7 +9,7 @@ import SectionWrapper from '../SectionWrapper';
 
 const Services = () => {
   const [SelectService, setSelectService] = useState<SelectedService>(
-    SelectedService.Cardiology
+    SelectedService.ElderlyCare
   );
 
   const selectedServiceData = ServicesData.find(
