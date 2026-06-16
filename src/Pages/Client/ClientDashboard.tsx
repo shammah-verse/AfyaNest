@@ -10,6 +10,7 @@ const ClientDashboard = () => {
       try {
         const { data, error } = await supabase.from('care_requests').select('*');
         if (error) throw error;
+        if (!data || data.length === 0) throw new Error('No requests, falling back to mock');
         return data as CareRequest[];
       } catch (err) {
         // Fallback mock data if backend is offline

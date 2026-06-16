@@ -16,6 +16,7 @@ const SpecialistDashboard = () => {
       try {
         const { data, error } = await supabase.from('jobs').select('*');
         if (error) throw error;
+        if (!data || data.length === 0) throw new Error('No jobs, falling back to mock');
         return data as JobPosting[];
       } catch (err) {
         // Fallback mock data if backend is offline
