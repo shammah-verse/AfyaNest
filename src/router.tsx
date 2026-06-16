@@ -16,6 +16,7 @@ import AdminRequests from '@/Pages/Admin/AdminRequests';
 import AdminVerifications from '@/Pages/Admin/AdminVerifications';
 import ClientLayout from '@/Pages/Client/ClientLayout';
 import ClientDashboard from '@/Pages/Client/ClientDashboard';
+import ClientOnboarding from '@/Pages/Client/ClientOnboarding';
 
 export const router = createBrowserRouter(
   [
@@ -108,6 +109,10 @@ export const router = createBrowserRouter(
         {
           index: true,
           element: <Navigate to="/client/dashboard" replace />,
+        },
+        {
+          path: 'onboarding',
+          element: <ClientOnboarding />,
         },
         {
           path: 'dashboard',
