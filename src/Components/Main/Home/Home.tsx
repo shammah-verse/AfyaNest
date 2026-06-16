@@ -13,7 +13,7 @@ const Home = () => {
   return (
     <>
       {/* 1. Fullscreen Hero Section */}
-      <section className="w-[100vw] relative left-1/2 -translate-x-1/2 min-h-screen min-h-[100dvh] overflow-hidden flex items-center justify-center bg-brand">
+      <section className="w-full relative min-h-screen min-h-[100dvh] overflow-hidden flex items-center justify-center bg-brand">
         
         {/* Background Video with gradient overlay */}
         <div 

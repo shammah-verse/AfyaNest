@@ -9,7 +9,7 @@ const RootLayout = () => {
   useAOS();
 
   return (
-    <div className="text-brand app min-w-[280px] min-h-screen bg-background">
+    <div className="text-brand app min-w-[280px] min-h-screen bg-background overflow-x-hidden">
       <Header />
       <main>
         <Outlet />
