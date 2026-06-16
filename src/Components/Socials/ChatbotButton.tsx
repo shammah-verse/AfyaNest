@@ -1,12 +1,76 @@
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { GoogleGenerativeAI } from '@google/generative-ai';
+
+// Initialize Gemini outside component
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || '');
+const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
 const ChatbotButton = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<{role: 'user'|'model', content: string}[]>([
+    { role: 'model', content: "Hello! I'm AfyaBot. How can I assist you with your health questions or prescriptions today?" }
+  ]);
+  const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatSessionRef = useRef<any>(null);
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
-    // Future: Integrate ChatGPT iframe or chat logic here
+  };
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      scrollToBottom();
+      // Initialize chat session on first open if not exists
+      if (!chatSessionRef.current) {
+        chatSessionRef.current = model.startChat({
+          history: [
+            {
+              role: "user",
+              parts: [{ text: "You are AfyaBot, an AI assistant for a homecare and nursing platform called AfyaNest. You help clients find services, answer basic medical queries (always with a disclaimer to consult a doctor), and guide them through the app. Keep your responses concise and friendly." }],
+            },
+            {
+              role: "model",
+              parts: [{ text: "Understood. I am AfyaBot. How can I help you today?" }],
+            },
+          ],
+        });
+      }
+    }
+  }, [isOpen, messages]);
+
+  const handleSendMessage = async () => {
+    if (!inputText.trim() || isLoading) return;
+
+    const userMsg = inputText.trim();
+    setInputText('');
+    setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
+    setIsLoading(true);
+
+    try {
+      const result = await chatSessionRef.current.sendMessage(userMsg);
+      const response = await result.response;
+      const text = response.text();
+      
+      setMessages(prev => [...prev, { role: 'model', content: text }]);
+    } catch (error) {
+      console.error("Chat error:", error);
+      setMessages(prev => [...prev, { role: 'model', content: "I'm sorry, I encountered an error connecting to my brain. Please try again later." }]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSendMessage();
+    }
   };
 
   return (
@@ -48,19 +112,43 @@ const ChatbotButton = () => {
               </svg>
             </button>
           </div>
-          <div className="flex-1 bg-gray-50 p-4 overflow-y-auto flex flex-col justify-end">
-            <div className="bg-[#00B4D8]/10 border border-[#00B4D8]/20 text-gray-800 p-3 rounded-lg rounded-tl-none self-start max-w-[80%] text-sm mb-4">
-              Hello! I'm AfyaBot. How can I assist you with your health questions or prescriptions today? (ChatGPT Integration Pending)
-            </div>
+          <div className="flex-1 bg-gray-50 p-4 overflow-y-auto flex flex-col gap-3">
+            {messages.map((msg, idx) => (
+              <div 
+                key={idx} 
+                className={`p-3 rounded-lg text-sm max-w-[85%] ${
+                  msg.role === 'user' 
+                    ? 'bg-brand text-white self-end rounded-tr-none' 
+                    : 'bg-[#00B4D8]/10 border border-[#00B4D8]/20 text-gray-800 self-start rounded-tl-none'
+                }`}
+              >
+                {msg.content}
+              </div>
+            ))}
+            {isLoading && (
+              <div className="bg-[#00B4D8]/10 border border-[#00B4D8]/20 text-gray-800 p-3 rounded-lg rounded-tl-none self-start max-w-[80%] text-sm flex items-center gap-2">
+                <span className="w-2 h-2 bg-[#00B4D8] rounded-full animate-bounce"></span>
+                <span className="w-2 h-2 bg-[#00B4D8] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                <span className="w-2 h-2 bg-[#00B4D8] rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
           </div>
           <div className="p-3 bg-white border-t border-gray-100 flex gap-2">
             <input 
               type="text" 
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={handleKeyDown}
               placeholder="Ask a medical question..." 
               className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/50 text-sm"
-              disabled
+              disabled={isLoading}
             />
-            <button className="bg-[#00B4D8] text-white p-2 rounded-lg opacity-50 cursor-not-allowed">
+            <button 
+              onClick={handleSendMessage}
+              disabled={!inputText.trim() || isLoading}
+              className={`bg-[#00B4D8] text-white p-2 rounded-lg transition-colors ${!inputText.trim() || isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0096b4]'}`}
+            >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
               </svg>
