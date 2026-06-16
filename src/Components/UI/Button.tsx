@@ -22,7 +22,7 @@ const Button = ({ children, onClick, href, className = '' }: Props) => {
   return (
     <button 
       onClick={handleClick}
-      className={`bg-primary transition hover:bg-[#158ace] px-4 py-1.5 shadow-lg rounded-3xl text-white flex-1 min-w-[110px] ${className}`}
+      className={`bg-primary hover:bg-primaryDark transition-all duration-300 hover:-translate-y-1 hover:shadow-xl px-4 py-1.5 shadow-lg rounded-3xl text-white flex-1 min-w-[110px] active:scale-95 ${className}`}
     >
       {children}
     </button>

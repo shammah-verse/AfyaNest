@@ -1,6 +1,9 @@
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
 import { SelectedPage } from '@/Components/Shared/Types';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { authStore } from '@/stores/authStore';
+import { UserCircleIcon } from '@heroicons/react/24/outline';
 
 import useMediaQuery from '@/Hooks/useMediaQuery';
 
@@ -15,6 +18,18 @@ type Props = {
 const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
   const [isMenuToggled, setIsMenuToggled] = useState<boolean>(false);
   const isAboveMediumScreens = useMediaQuery('(min-width: 900px)');
+  
+  const { isAuthenticated, user, isSpecialist } = authStore();
+  const navigate = useNavigate();
+
+  const handleProfileClick = () => {
+    setIsMenuToggled(false);
+    if (isSpecialist()) {
+      navigate('/specialist/dashboard');
+    } else {
+      navigate('/client/dashboard');
+    }
+  };
 
   return (
     <nav>
@@ -26,7 +41,16 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
               setSelectedPage={setSelectedPage}
             />
           </div>
-          <Button href="/login">Log In</Button>
+          {isAuthenticated() ? (
+            <div className="flex items-center gap-3 bg-white/50 backdrop-blur-sm px-4 py-1.5 rounded-full border border-gray-200/50 shadow-sm">
+              <span className="font-semibold text-gray-800 text-sm">Hi, {user?.user_metadata?.firstName || 'User'}</span>
+              <button onClick={handleProfileClick} className="text-primary hover:text-primaryDark hover:scale-110 transition-all duration-300">
+                <UserCircleIcon className="w-8 h-8" />
+              </button>
+            </div>
+          ) : (
+            <Button href="/login">Log In</Button>
+          )}
         </div>
       )}
       {!isAboveMediumScreens && (
@@ -50,6 +74,16 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
               selectedPage={selectedPage}
               setSelectedPage={setSelectedPage}
             />
+            {isAuthenticated() ? (
+              <div className="mt-5 flex items-center gap-3 border-t border-gray-300 pt-5 w-[80%]">
+                <button onClick={handleProfileClick} className="flex items-center gap-3 text-primary hover:text-primaryDark transition-all active:scale-95">
+                  <UserCircleIcon className="w-10 h-10" />
+                  <span className="font-semibold text-gray-800 text-xl">Hi, {user?.user_metadata?.firstName || 'User'}</span>
+                </button>
+              </div>
+            ) : (
+              <Button href="/login" className="mt-5 !px-8">Log In</Button>
+            )}
           </div>
         </div>
       )}

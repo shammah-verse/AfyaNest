@@ -15,6 +15,7 @@ const ClientLayout = () => {
 
   const navItems = [
     { path: '/client/dashboard', label: 'My Requests' },
+    { path: '/client/profile', label: 'Profile Settings' },
   ];
 
   return (

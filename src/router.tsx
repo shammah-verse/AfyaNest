@@ -17,6 +17,7 @@ import AdminVerifications from '@/Pages/Admin/AdminVerifications';
 import ClientLayout from '@/Pages/Client/ClientLayout';
 import ClientDashboard from '@/Pages/Client/ClientDashboard';
 import ClientOnboarding from '@/Pages/Client/ClientOnboarding';
+import ClientProfile from '@/Pages/Client/ClientProfile';
 
 export const router = createBrowserRouter(
   [
@@ -117,6 +118,10 @@ export const router = createBrowserRouter(
         {
           path: 'dashboard',
           element: <ClientDashboard />,
+        },
+        {
+          path: 'profile',
+          element: <ClientProfile />,
         },
       ],
     },
