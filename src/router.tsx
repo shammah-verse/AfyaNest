@@ -13,6 +13,8 @@ import AdminLayout from '@/Pages/Admin/AdminLayout';
 import AdminDashboard from '@/Pages/Admin/AdminDashboard';
 import AdminRequests from '@/Pages/Admin/AdminRequests';
 import AdminVerifications from '@/Pages/Admin/AdminVerifications';
+import ClientLayout from '@/Pages/Client/ClientLayout';
+import ClientDashboard from '@/Pages/Client/ClientDashboard';
 
 export const router = createBrowserRouter(
   [
@@ -91,6 +93,24 @@ export const router = createBrowserRouter(
         {
           path: 'verifications',
           element: <AdminVerifications />,
+        },
+      ],
+    },
+    {
+      path: '/client',
+      element: (
+        <ProtectedRoute requiredRole="CLIENT">
+          <ClientLayout />
+        </ProtectedRoute>
+      ),
+      children: [
+        {
+          index: true,
+          element: <Navigate to="/client/dashboard" replace />,
+        },
+        {
+          path: 'dashboard',
+          element: <ClientDashboard />,
         },
       ],
     },

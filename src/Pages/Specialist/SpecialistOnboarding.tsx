@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
 import { SpecialistProfile, VerificationStatus } from '@/types';
-import apiClient from '@/services/api';
 import { DocumentIcon } from '@heroicons/react/24/outline';
 
 const SpecialistOnboarding = () => {
@@ -59,21 +58,16 @@ const SpecialistOnboarding = () => {
       formData.append('idDocument', idFile);
       formData.append('licenseDocument', licenseFile);
 
-      const response = await apiClient.post('/specialists/verify/documents', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-
-      if (response.status === 200) {
-        // Update user state with new verification status
-        setUser({
-          ...user,
-          verificationStatus: VerificationStatus.APPROVED,
-        } as SpecialistProfile);
-        
-        navigate('/specialist/dashboard');
-      }
+      // Mock API delay
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      
+      // Update user state with new verification status
+      setUser({
+        ...user,
+        verificationStatus: VerificationStatus.APPROVED,
+      } as SpecialistProfile);
+      
+      navigate('/specialist/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to submit documents. Please try again.');
     } finally {

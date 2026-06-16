@@ -5,8 +5,11 @@ export default {
     extend: {
       colors: {
         primary: '#128ef3', // Primary color
+        primaryDark: '#0075d4',
         secondary: '#75c6fc', // Secondary color
         background: '#f7f7f7', // Background color
+        brand: '#1d4d85',
+        brandLight: '#84ceff',
       },
     },
     screens: {

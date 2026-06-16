@@ -39,8 +39,8 @@ apiClient.interceptors.response.use(
       // Clear auth state on unauthorized
       authStore.getState().logout();
       
-      // Redirect to login if user is on a protected route
-      if (typeof window !== 'undefined') {
+      // Redirect to login if user is on a protected route and window is available
+      if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
         window.location.href = '/login';
       }
     }

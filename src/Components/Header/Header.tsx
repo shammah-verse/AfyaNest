@@ -25,12 +25,12 @@ const Header = () => {
   return (
     <div
       className={`${flexBetween} ${
-        isTopOfPage ? '' : 'bg-[#84ceff]'
-      } transition fixed top-0 z-30 w-full p-4 md:px-16 md:py-5`}
+        isTopOfPage ? 'bg-transparent py-6' : 'bg-white/80 backdrop-blur-md shadow-sm py-4'
+      } transition-all duration-300 fixed top-0 z-30 w-full px-4 md:px-16`}
     >
       <div className="flex items-center gap-2 sm:gap-3">
         <img className="w-8 sm:w-12 md:w-14" src={Logo} alt="Logo" />
-        <span className="hidden sm:inline font-bold text-lg sm:text-xl md:text-2xl bg-gradient-to-r from-[#128ef3] to-[#0075d4] bg-clip-text text-transparent">AfyaNest</span>
+        <span className="hidden sm:inline font-bold text-lg sm:text-xl md:text-2xl bg-gradient-to-r from-primary to-primaryDark bg-clip-text text-transparent">AfyaNest</span>
       </div>
       <NavBar
         flexBetween={flexBetween}
