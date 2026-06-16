@@ -54,35 +54,34 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
         </div>
       )}
       {!isAboveMediumScreens && (
-        <button onClick={() => setIsMenuToggled((prev) => !prev)}>
-          <Bars3Icon className="h-8 w-8" />
+        <button 
+          className="relative p-2 rounded-lg bg-gray-100/50 hover:bg-gray-200/50 transition-colors"
+          onClick={() => setIsMenuToggled((prev) => !prev)}
+        >
+          {isMenuToggled ? (
+            <XMarkIcon className="h-7 w-7 text-gray-800" />
+          ) : (
+            <Bars3Icon className="h-7 w-7 text-gray-800" />
+          )}
         </button>
       )}
-      {/* MOBILE MENU MODAL */}
+      {/* MOBILE MENU DROPDOWN */}
       {!isAboveMediumScreens && isMenuToggled && (
-        <div className="fixed right-0 top-0 z-40 h-auto min-h-[350px] pb-8 rounded-es-3xl w-[200px] md:w-[300px] bg-secondary drop-shadow-2xl">
-          {/* CLOSE ICON */}
-          <div className="flex justify-end p-5 md:pr-16 sm:pt-10">
-            <button onClick={() => setIsMenuToggled((prev) => !prev)}>
-              <XMarkIcon className="h-10 w-10" />
-            </button>
-          </div>
-
-          {/* MENU ITEMS */}
-          <div className=" ml-[20%] flex flex-col items-start gap-5 text-2xl">
+        <div className="absolute right-4 top-20 z-50 p-5 rounded-2xl w-[220px] bg-white shadow-xl border border-gray-100 flex flex-col gap-4">
+          <div className="flex flex-col items-start gap-4 text-lg">
             <Links
               selectedPage={selectedPage}
               setSelectedPage={setSelectedPage}
             />
             {isAuthenticated() ? (
-              <div className="mt-5 flex items-center gap-3 border-t border-gray-300 pt-5 w-[80%]">
-                <button onClick={handleProfileClick} className="flex items-center gap-3 text-primary hover:text-primaryDark transition-all active:scale-95">
-                  <UserCircleIcon className="w-10 h-10" />
-                  <span className="font-semibold text-gray-800 text-xl">Hi, {user?.user_metadata?.firstName || 'User'}</span>
+              <div className="mt-2 w-full pt-4 border-t border-gray-100">
+                <button onClick={handleProfileClick} className="flex items-center gap-2 text-primary hover:text-primaryDark w-full text-left">
+                  <UserCircleIcon className="w-8 h-8" />
+                  <span className="font-semibold text-gray-800 text-base">Hi, {user?.user_metadata?.firstName || 'User'}</span>
                 </button>
               </div>
             ) : (
-              <Button href="/login" className="mt-5 !px-8">Log In</Button>
+              <Button href="/login" className="mt-2 w-full text-center">Log In</Button>
             )}
           </div>
         </div>
