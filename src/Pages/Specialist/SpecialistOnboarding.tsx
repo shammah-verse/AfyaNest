@@ -60,12 +60,13 @@ const SpecialistOnboarding = () => {
 
       try {
         const { error: idError } = await supabase.storage.from('documents').upload(idPath, idFile);
-        if (idError && !idError.message.includes('Bucket not found')) throw idError;
+        if (idError) throw idError;
 
         const { error: licenseError } = await supabase.storage.from('documents').upload(licensePath, licenseFile);
-        if (licenseError && !licenseError.message.includes('Bucket not found')) throw licenseError;
+        if (licenseError) throw licenseError;
       } catch (uploadError) {
-        // Fallback for demo if buckets aren't created yet
+        console.warn('Storage upload failed, falling back to mock:', uploadError);
+        // Fallback for demo if buckets aren't created or auth is mocked
         await new Promise((resolve) => setTimeout(resolve, 1500));
       }
       

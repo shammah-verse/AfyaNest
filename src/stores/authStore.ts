@@ -42,7 +42,10 @@ export const authStore = create<AuthState>((set, get) => ({
       if (session) {
         set({ accessToken: session.access_token, user: session.user });
       } else {
-        set({ accessToken: null, user: null });
+        // Don't clear if we are using a mock token
+        if (get().accessToken !== 'mock-jwt-token') {
+          set({ accessToken: null, user: null });
+        }
       }
     });
   },
