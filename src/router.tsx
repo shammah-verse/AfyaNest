@@ -14,6 +14,7 @@ import AdminLayout from '@/Pages/Admin/AdminLayout';
 import AdminDashboard from '@/Pages/Admin/AdminDashboard';
 import AdminRequests from '@/Pages/Admin/AdminRequests';
 import AdminVerifications from '@/Pages/Admin/AdminVerifications';
+import AdminClients from '@/Pages/Admin/AdminClients';
 import ClientLayout from '@/Pages/Client/ClientLayout';
 import ClientDashboard from '@/Pages/Client/ClientDashboard';
 import ClientOnboarding from '@/Pages/Client/ClientOnboarding';
@@ -96,6 +97,10 @@ export const router = createBrowserRouter(
         {
           path: 'verifications',
           element: <AdminVerifications />,
+        },
+        {
+          path: 'clients',
+          element: <AdminClients />,
         },
       ],
     },

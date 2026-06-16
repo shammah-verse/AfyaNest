@@ -1,6 +1,6 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
-import { DocumentCheckIcon, ArrowLeftOnRectangleIcon, HomeIcon, CheckBadgeIcon } from '@heroicons/react/24/outline';
+import { DocumentCheckIcon, ArrowLeftOnRectangleIcon, HomeIcon, CheckBadgeIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 
 const AdminLayout = () => {
   const navigate = useNavigate();
@@ -14,6 +14,7 @@ const AdminLayout = () => {
 
   const navItems = [
     { path: '/admin/dashboard', label: 'Dashboard', icon: HomeIcon },
+    { path: '/admin/clients', label: 'Clients', icon: UserGroupIcon },
     { path: '/admin/requests', label: 'Care Requests', icon: DocumentCheckIcon },
     { path: '/admin/verifications', label: 'Verifications', icon: CheckBadgeIcon },
   ];
