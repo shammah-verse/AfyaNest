@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
 import { SpecialistProfile, SubscriptionStatus, JobPosting } from '@/types';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 import { StarIcon, MapPinIcon, CalendarIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 
 const SpecialistDashboard = () => {
@@ -14,8 +14,9 @@ const SpecialistDashboard = () => {
     queryKey: ['specialist-jobs'],
     queryFn: async () => {
       try {
-        const response = await apiClient.get('/jobs');
-        return response.data as JobPosting[];
+        const { data, error } = await supabase.from('jobs').select('*');
+        if (error) throw error;
+        return data as JobPosting[];
       } catch (err) {
         // Fallback mock data if backend is offline
         return [
@@ -74,7 +75,8 @@ const SpecialistDashboard = () => {
   const handleApplyJob = async (jobId: string) => {
     try {
       try {
-        await apiClient.post(`/jobs/${jobId}/apply`);
+        const { error } = await supabase.from('job_applications').insert({ job_id: jobId, specialist_id: specialistUser.id });
+        if (error) throw error;
       } catch {
         // Mock successful application if backend is offline
         await new Promise(resolve => setTimeout(resolve, 800));

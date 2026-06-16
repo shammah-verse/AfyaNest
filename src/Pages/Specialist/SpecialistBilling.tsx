@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { authStore } from '@/stores/authStore';
 import { SpecialistProfile, SubscriptionStatus } from '@/types';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 
 const SpecialistBilling = () => {
@@ -27,14 +27,14 @@ const SpecialistBilling = () => {
     setError(null);
 
     try {
-      // Create Stripe checkout session
-      const response = await apiClient.post('/billing/checkout', {
-        priceId: process.env.VITE_STRIPE_PRICE_ID || 'price_monthly_premium',
+      // Call Supabase Edge Function for checkout
+      const { data, error } = await supabase.functions.invoke('billing-checkout', {
+        body: { priceId: process.env.VITE_STRIPE_PRICE_ID || 'price_monthly_premium' }
       });
+      if (error) throw error;
 
-      if (response.data.checkoutUrl) {
-        // Redirect to Stripe checkout
-        window.location.href = response.data.checkoutUrl;
+      if (data?.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
       }
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to initialize checkout');
@@ -47,10 +47,11 @@ const SpecialistBilling = () => {
     setError(null);
 
     try {
-      const response = await apiClient.post('/billing/manage-subscription');
+      const { data, error } = await supabase.functions.invoke('billing-manage-subscription');
+      if (error) throw error;
       
-      if (response.data.portalUrl) {
-        window.location.href = response.data.portalUrl;
+      if (data?.portalUrl) {
+        window.location.href = data.portalUrl;
       }
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to access billing portal');

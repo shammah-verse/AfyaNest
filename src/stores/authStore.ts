@@ -1,16 +1,18 @@
 import { create } from 'zustand';
-import { User, UserRole } from '@/types';
+import { UserRole } from '@/types';
+import { supabase } from '@/lib/supabaseClient';
 
 export interface AuthState {
   accessToken: string | null;
-  user: User | null;
+  user: any | null; // Using Supabase User object, mapped with custom metadata
   isLoading: boolean;
   error: string | null;
   
   // Actions
-  setAuth: (token: string, user: User) => void;
-  setUser: (user: User) => void;
-  logout: () => void;
+  initialize: () => void;
+  setAuth: (token: string, user: any) => void;
+  setUser: (user: any) => void;
+  logout: () => Promise<void>;
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
   isAuthenticated: () => boolean;
@@ -19,42 +21,42 @@ export interface AuthState {
   isAdmin: () => boolean;
 }
 
-const getInitialUser = () => {
-  if (typeof window === 'undefined') return null;
-  try {
-    const user = localStorage.getItem('user');
-    return user ? JSON.parse(user) : null;
-  } catch (error) {
-    console.error('Failed to parse user from localStorage', error);
-    return null;
-  }
-};
-
-const getInitialToken = () => {
-  if (typeof window === 'undefined') return null;
-  return localStorage.getItem('accessToken');
-};
-
 export const authStore = create<AuthState>((set, get) => ({
-  accessToken: getInitialToken(),
-  user: getInitialUser(),
-  isLoading: false,
+  accessToken: null,
+  user: null,
+  isLoading: true,
   error: null,
 
-  setAuth: (token: string, user: User) => {
-    localStorage.setItem('accessToken', token);
-    localStorage.setItem('user', JSON.stringify(user));
+  initialize: () => {
+    // 1. Get initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        set({ accessToken: session.access_token, user: session.user, isLoading: false });
+      } else {
+        set({ accessToken: null, user: null, isLoading: false });
+      }
+    });
+
+    // 2. Listen for auth changes (login, logout)
+    supabase.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        set({ accessToken: session.access_token, user: session.user });
+      } else {
+        set({ accessToken: null, user: null });
+      }
+    });
+  },
+
+  setAuth: (token: string, user: any) => {
     set({ accessToken: token, user, error: null });
   },
 
-  setUser: (user: User) => {
-    localStorage.setItem('user', JSON.stringify(user));
+  setUser: (user: any) => {
     set({ user });
   },
 
-  logout: () => {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('user');
+  logout: async () => {
+    await supabase.auth.signOut();
     set({ accessToken: null, user: null, error: null });
   },
 
@@ -71,14 +73,17 @@ export const authStore = create<AuthState>((set, get) => ({
   },
 
   isSpecialist: () => {
-    return get().user?.role === UserRole.SPECIALIST;
+    const role = get().user?.user_metadata?.role;
+    return role === UserRole.SPECIALIST;
   },
 
   isClient: () => {
-    return get().user?.role === UserRole.CLIENT;
+    const role = get().user?.user_metadata?.role;
+    return role === UserRole.CLIENT || !role; // Default
   },
 
   isAdmin: () => {
-    return get().user?.role === UserRole.ADMIN;
+    const role = get().user?.user_metadata?.role;
+    return role === UserRole.ADMIN;
   },
 }));

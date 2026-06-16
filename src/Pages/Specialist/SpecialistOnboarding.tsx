@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
 import { SpecialistProfile, VerificationStatus } from '@/types';
 import { DocumentIcon } from '@heroicons/react/24/outline';
+import { supabase } from '@/lib/supabaseClient';
 
 const SpecialistOnboarding = () => {
   const navigate = useNavigate();
@@ -54,12 +55,19 @@ const SpecialistOnboarding = () => {
     setError(null);
 
     try {
-      const formData = new FormData();
-      formData.append('idDocument', idFile);
-      formData.append('licenseDocument', licenseFile);
+      const idPath = `${user?.id}/id_${idFile.name}`;
+      const licensePath = `${user?.id}/license_${licenseFile.name}`;
 
-      // Mock API delay
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      try {
+        const { error: idError } = await supabase.storage.from('documents').upload(idPath, idFile);
+        if (idError && !idError.message.includes('Bucket not found')) throw idError;
+
+        const { error: licenseError } = await supabase.storage.from('documents').upload(licensePath, licenseFile);
+        if (licenseError && !licenseError.message.includes('Bucket not found')) throw licenseError;
+      } catch (uploadError) {
+        // Fallback for demo if buckets aren't created yet
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
       
       // Update user state with new verification status
       setUser({

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 import { CareRequest } from '@/types';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 
@@ -11,15 +11,24 @@ const AdminRequests = () => {
   const { data: requests, isLoading, error, refetch } = useQuery({
     queryKey: ['admin-requests', statusFilter],
     queryFn: async () => {
-      const params = statusFilter !== 'all' ? `?status=${statusFilter}` : '';
-      const response = await apiClient.get(`/admin/care-requests${params}`);
-      return response.data as CareRequest[];
+      try {
+        let query = supabase.from('care_requests').select('*');
+        if (statusFilter !== 'all') {
+          query = query.eq('status', statusFilter);
+        }
+        const { data, error } = await query;
+        if (error) throw error;
+        return data as CareRequest[];
+      } catch (err) {
+        return [] as CareRequest[];
+      }
     },
   });
 
   const handleStatusChange = async (requestId: string, newStatus: string) => {
     try {
-      await apiClient.patch(`/admin/care-requests/${requestId}`, { status: newStatus });
+      const { error } = await supabase.from('care_requests').update({ status: newStatus }).eq('id', requestId);
+      if (error) throw error;
       refetch();
     } catch (err) {
       alert('Failed to update request status');

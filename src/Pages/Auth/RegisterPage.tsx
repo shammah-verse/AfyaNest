@@ -3,8 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useNavigate, Link } from 'react-router-dom';
-import { authStore } from '@/stores/authStore';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 
 const registerSchema = z.object({
   firstName: z.string().min(2, 'First name must be at least 2 characters'),
@@ -24,7 +23,6 @@ const RegisterPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
-  const { setAuth } = authStore();
 
   const {
     register,
@@ -43,18 +41,27 @@ const RegisterPage = () => {
 
     try {
       const { confirmPassword, ...registrationData } = data;
-      const response = await apiClient.post('/auth/register', registrationData);
-      const { accessToken, user } = response.data;
+      const { error: authError } = await supabase.auth.signUp({
+        email: registrationData.email,
+        password: registrationData.password,
+        options: {
+          data: {
+            firstName: registrationData.firstName,
+            lastName: registrationData.lastName,
+            role: registrationData.role,
+          }
+        }
+      });
 
-      setAuth(accessToken, user);
+      if (authError) throw authError;
 
-      if (user.role === 'SPECIALIST') {
+      if (registrationData.role === 'SPECIALIST') {
         navigate('/specialist/onboarding');
       } else {
         navigate('/');
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
       setIsLoading(false);
     }

@@ -3,8 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useNavigate, Link } from 'react-router-dom';
-import { authStore } from '@/stores/authStore';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -17,7 +16,6 @@ const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
-  const { setAuth } = authStore();
   
   const {
     register,
@@ -32,21 +30,25 @@ const LoginPage = () => {
     setError(null);
     
     try {
-      const response = await apiClient.post('/auth/login', data);
-      const { accessToken, user } = response.data;
-      
-      setAuth(accessToken, user);
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password,
+      });
+
+      if (authError) throw authError;
+
+      const role = authData.user?.user_metadata?.role;
       
       // Redirect based on role
-      if (user.role === 'SPECIALIST') {
+      if (role === 'SPECIALIST') {
         navigate('/specialist/dashboard');
-      } else if (user.role === 'ADMIN') {
+      } else if (role === 'ADMIN') {
         navigate('/admin/dashboard');
       } else {
         navigate('/');
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
       setIsLoading(false);
     }

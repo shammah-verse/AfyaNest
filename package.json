@@ -14,6 +14,7 @@
   "dependencies": {
     "@heroicons/react": "^2.0.18",
     "@hookform/resolvers": "^5.2.2",
+    "@supabase/supabase-js": "^2.108.2",
     "@tanstack/react-query": "^5.100.6",
     "aos": "^2.3.4",
     "axios": "^1.15.2",

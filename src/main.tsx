@@ -5,6 +5,7 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import { router } from './router.tsx'
+import { authStore } from './stores/authStore.ts'
 import './index.css'
 
 const queryClient = new QueryClient({
@@ -15,6 +16,9 @@ const queryClient = new QueryClient({
     },
   },
 })
+
+// Initialize Supabase Auth state listener
+authStore.getState().initialize()
 
 // Initialize AOS
 AOS.init({

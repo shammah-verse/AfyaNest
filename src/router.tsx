@@ -1,7 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import RootLayout from '@/Pages/RootLayout';
 import LandingPage from '@/Pages/LandingPage';
-import AuthPage from '@/Pages/Auth/AuthPage';
+import LoginPage from '@/Pages/Auth/LoginPage';
+import RegisterPage from '@/Pages/Auth/RegisterPage';
 import ServicesPage from '@/Pages/Services/ServicesPage';
 import CareRequestPage from '@/Pages/CareRequest/CareRequestPage';
 import ProtectedRoute from '@/Components/ProtectedRoute';
@@ -32,11 +33,11 @@ export const router = createBrowserRouter(
         },
         {
           path: 'login',
-          element: <AuthPage />,
+          element: <LoginPage />,
         },
         {
           path: 'register',
-          element: <AuthPage />,
+          element: <RegisterPage />,
         },
         {
           path: 'request-care',

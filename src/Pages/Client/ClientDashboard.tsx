@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { CareRequest } from '@/types';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 import { ClockIcon, CheckCircleIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 const ClientDashboard = () => {
@@ -8,8 +8,9 @@ const ClientDashboard = () => {
     queryKey: ['client-requests'],
     queryFn: async () => {
       try {
-        const response = await apiClient.get('/care-requests/my-requests');
-        return response.data as CareRequest[];
+        const { data, error } = await supabase.from('care_requests').select('*');
+        if (error) throw error;
+        return data as CareRequest[];
       } catch (err) {
         // Fallback mock data if backend is offline
         return [

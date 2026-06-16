@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import apiClient from '@/services/api';
+import { supabase } from '@/lib/supabaseClient';
 import { SpecialistProfile, VerificationStatus } from '@/types';
 import { DocumentIcon, CheckCircleIcon, XCircleIcon } from '@heroicons/react/24/outline';
 
@@ -12,18 +12,22 @@ const AdminVerifications = () => {
   const { data: specialists, isLoading, error, refetch } = useQuery({
     queryKey: ['admin-verifications'],
     queryFn: async () => {
-      const response = await apiClient.get('/admin/specialists');
-      return response.data as SpecialistProfile[];
+      try {
+        const { data, error } = await supabase.from('specialist_profiles').select('*');
+        if (error) throw error;
+        return data as SpecialistProfile[];
+      } catch (err) {
+        return [] as SpecialistProfile[];
+      }
     },
   });
 
   const handleVerification = async (specialistId: string, approved: boolean) => {
     setIsProcessing(true);
     try {
-      await apiClient.post(`/admin/specialists/${specialistId}/verify`, {
-        approved,
-        reason: approved ? undefined : 'Documents require revision',
-      });
+      const status = approved ? VerificationStatus.APPROVED : VerificationStatus.REJECTED;
+      const { error } = await supabase.from('specialist_profiles').update({ verificationStatus: status }).eq('id', specialistId);
+      if (error) throw error;
       refetch();
       setExpandedRow(null);
     } catch (err) {
