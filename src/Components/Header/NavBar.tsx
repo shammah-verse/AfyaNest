@@ -3,7 +3,7 @@ import { SelectedPage } from '@/Components/Shared/Types';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
-import { UserCircleIcon, ArrowRightOnRectangleIcon, Cog6ToothIcon, SunIcon, MoonIcon, Squares2X2Icon } from '@heroicons/react/24/outline';
+import { UserCircleIcon, ArrowRightOnRectangleIcon, Cog6ToothIcon, MoonIcon, Squares2X2Icon } from '@heroicons/react/24/outline';
 import { supabase } from '@/lib/supabaseClient';
 
 import useMediaQuery from '@/Hooks/useMediaQuery';
@@ -23,7 +23,7 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const isAboveMediumScreens = useMediaQuery('(min-width: 900px)');
   
-  const { isAuthenticated, user, isSpecialist, clearAuth } = authStore();
+  const { isAuthenticated, user, isSpecialist, logout } = authStore();
   const navigate = useNavigate();
 
   // Handle click outside to close dropdown
@@ -49,7 +49,7 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    clearAuth();
+    logout();
     setIsDropdownOpen(false);
     navigate('/');
   };
