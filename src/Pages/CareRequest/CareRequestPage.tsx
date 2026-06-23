@@ -42,6 +42,7 @@ type Step3Data = z.infer<typeof step3Schema>;
 const CareRequestPage = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -95,9 +96,12 @@ const CareRequestPage = () => {
         await new Promise(r => setTimeout(r, 1000));
       }
       
-      navigate('/', { state: { message: 'Care request submitted successfully!' } });
+      setIsSuccess(true);
+      setTimeout(() => {
+        navigate('/', { state: { message: 'Care request submitted successfully!' } });
+      }, 5000);
     } catch (err: any) {
-      setSubmitError(err.message || 'Failed to submit care request');
+      setSubmitError(err.message || 'Failed to submit request');
     } finally {
       setIsSubmitting(false);
     }
@@ -108,75 +112,103 @@ const CareRequestPage = () => {
     window.scrollTo(0, 0);
   };
 
+  if (isSuccess) {
+    return (
+      <div className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f0f9ff] to-white flex flex-col items-center justify-center font-inter animate-in fade-in zoom-in duration-700">
+        <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-green-100/50">
+          <svg className="w-12 h-12 text-green-500 animate-[bounce_2s_ease-in-out_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h1 className="text-4xl font-bold text-[#0F172A] font-outfit mb-4 text-center">We're finding your perfect match</h1>
+        <p className="text-gray-500 text-center max-w-md text-lg">Your symptoms and requirements have been securely shared. Our system is actively matching you with the best available specialist.</p>
+        <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-[#00B4D8] bg-[#00B4D8]/10 px-4 py-2 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-[#00B4D8] animate-ping"></span>
+          Redirecting to home...
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-background">
+    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 font-inter">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-primary mb-2">Care Request</h1>
-          <p className="text-gray-600">Step {currentStep} of 3 - Fill in your details to request care services</p>
+        <div className="mb-12 text-center">
+          <h1 className="text-4xl font-extrabold text-[#0F172A] font-outfit mb-3">Symptom Sharing & Match</h1>
+          <p className="text-gray-500 text-lg">Step {currentStep} of 3 - Tell us what you're experiencing to find the right care.</p>
         </div>
 
         {/* Progress Bar */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
+        <div className="mb-10">
+          <div className="flex items-center justify-between mb-3 px-2">
             {[1, 2, 3].map((step) => (
-              <div key={step} className="flex items-center">
+              <div key={step} className="flex items-center w-full relative">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
-                    step <= currentStep
-                      ? 'bg-primary text-white'
-                      : 'bg-gray-300 text-gray-600'
+                  className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-sm transition-all duration-500 z-10 ${
+                    step === currentStep ? 'bg-[#00B4D8] text-white scale-110 shadow-[#00B4D8]/30' :
+                    step < currentStep
+                      ? 'bg-[#00B4D8] text-white'
+                      : 'bg-white text-gray-400 border-2 border-gray-100'
                   }`}
                 >
-                  {step}
+                  {step < currentStep ? '✓' : step}
                 </div>
                 {step < 3 && (
                   <div
-                    className={`h-1 flex-grow mx-2 ${
-                      step < currentStep ? 'bg-primary' : 'bg-gray-300'
+                    className={`absolute top-1/2 left-12 right-0 h-1 -translate-y-1/2 transition-colors duration-500 ${
+                      step < currentStep ? 'bg-[#00B4D8]' : 'bg-gray-200'
                     }`}
+                    style={{ width: 'calc(100% - 3rem)' }}
                   />
                 )}
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-xs text-gray-600">
-            <span>Patient Details</span>
-            <span>Care Requirements</span>
-            <span>Location & Contact</span>
+          <div className="flex justify-between text-xs font-semibold text-gray-500 uppercase tracking-wider px-2">
+            <span className={currentStep >= 1 ? 'text-[#00B4D8]' : ''}>Symptoms</span>
+            <span className={currentStep >= 2 ? 'text-[#00B4D8]' : ''} style={{ transform: 'translateX(-20px)' }}>Schedule</span>
+            <span className={currentStep >= 3 ? 'text-[#00B4D8]' : ''}>Contact</span>
           </div>
         </div>
 
         {/* Form Content */}
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/40 p-8 sm:p-12 border border-gray-100 relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00B4D8] to-[#0077B6]" />
+          
           {submitError && (
-            <div className="mb-6 rounded-md bg-red-50 p-4">
-              <p className="text-sm text-red-700">{submitError}</p>
+            <div className="mb-8 rounded-xl bg-red-50 p-4 border border-red-100">
+              <p className="text-sm font-semibold text-red-700 text-center">{submitError}</p>
             </div>
           )}
 
           {currentStep === 1 && (
-            <Step1Form
-              form={step1Form}
-              onSubmit={handleStep1Submit}
-            />
+            <div className="animate-in slide-in-from-right-8 fade-in duration-300">
+              <Step1Form
+                form={step1Form}
+                onSubmit={handleStep1Submit}
+              />
+            </div>
           )}
 
           {currentStep === 2 && (
-            <Step2Form
-              form={step2Form}
-              onSubmit={handleStep2Submit}
-              onPrevious={handlePreviousStep}
-            />
+            <div className="animate-in slide-in-from-right-8 fade-in duration-300">
+              <Step2Form
+                form={step2Form}
+                onSubmit={handleStep2Submit}
+                onPrevious={handlePreviousStep}
+              />
+            </div>
           )}
 
           {currentStep === 3 && (
-            <Step3Form
-              form={step3Form}
-              onSubmit={handleStep3Submit}
-              onPrevious={handlePreviousStep}
-              isSubmitting={isSubmitting}
-            />
+            <div className="animate-in slide-in-from-right-8 fade-in duration-300">
+              <Step3Form
+                form={step3Form}
+                onSubmit={handleStep3Submit}
+                onPrevious={handlePreviousStep}
+                isSubmitting={isSubmitting}
+              />
+            </div>
           )}
         </div>
       </div>

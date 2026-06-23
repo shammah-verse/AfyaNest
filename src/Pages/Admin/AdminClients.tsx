@@ -152,9 +152,14 @@ const AdminClients = () => {
                     <button className="w-full py-2.5 bg-white border border-gray-200 hover:border-[#00B4D8] text-gray-700 hover:text-[#00B4D8] font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
                       View Full History
                     </button>
-                    <button className="w-full py-2.5 bg-white border border-red-200 hover:bg-red-50 text-red-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
-                      Suspend Account
-                    </button>
+                    <div className="flex gap-2">
+                      <button className="flex-1 py-2.5 bg-white border border-amber-200 hover:bg-amber-50 text-amber-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
+                        Suspend
+                      </button>
+                      <button className="flex-1 py-2.5 bg-white border border-red-200 hover:bg-red-50 text-red-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 </div>
               );

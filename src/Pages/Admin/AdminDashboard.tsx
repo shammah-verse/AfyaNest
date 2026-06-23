@@ -10,6 +10,17 @@ import {
   ArrowTrendingUpIcon,
   ChartBarIcon
 } from '@heroicons/react/24/outline';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  AreaChart,
+  Area
+} from 'recharts';
 
 interface DashboardMetrics {
   totalRequests: number;
@@ -64,6 +75,16 @@ const AdminDashboard = () => {
     },
   });
 
+  const chartData = [
+    { name: 'Jan', requests: 40, specialists: 24 },
+    { name: 'Feb', requests: 30, specialists: 13 },
+    { name: 'Mar', requests: 20, specialists: 38 },
+    { name: 'Apr', requests: 27, specialists: 39 },
+    { name: 'May', requests: 18, specialists: 48 },
+    { name: 'Jun', requests: 23, specialists: 38 },
+    { name: 'Jul', requests: 34, specialists: 43 },
+  ];
+
   if (isLoading) return <div className="text-center py-12 text-gray-500 animate-pulse">Loading dashboard data...</div>;
 
   return (
@@ -109,28 +130,35 @@ const AdminDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2 font-outfit">
               <ChartBarIcon className="w-5 h-5 text-[#00B4D8]" />
-              Quick Stats Overview
+              Platform Activity (Last 7 Months)
             </h3>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-              <span className="text-gray-500 text-sm font-semibold">Total Clients</span>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{metrics?.totalClients || 0}</p>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-              <span className="text-gray-500 text-sm font-semibold">Requests This Month</span>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{metrics?.thisMonthRequests || 0}</p>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-              <span className="text-gray-500 text-sm font-semibold">Avg Response Time</span>
-              <p className="text-2xl font-bold text-gray-900 mt-1">2.4 hrs</p>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-              <span className="text-gray-500 text-sm font-semibold">Platform Uptime</span>
-              <p className="text-2xl font-bold text-green-600 mt-1">99.9%</p>
-            </div>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorRequests" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#00B4D8" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#00B4D8" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorSpecialists" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                <Tooltip 
+                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)' }}
+                  cursor={{ stroke: '#94a3b8', strokeWidth: 1, strokeDasharray: '4 4' }}
+                />
+                <Area type="monotone" dataKey="requests" name="Care Requests" stroke="#00B4D8" strokeWidth={3} fillOpacity={1} fill="url(#colorRequests)" />
+                <Area type="monotone" dataKey="specialists" name="Active Specialists" stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorSpecialists)" />
+              </AreaChart>
+            </ResponsiveContainer>
           </div>
         </div>
 

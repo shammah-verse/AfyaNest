@@ -128,10 +128,10 @@ const AdminVerifications = () => {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {specialists.map((specialist) => (
-                  <tr key={specialist.id} className="hover:bg-gray-50/50 transition-colors group cursor-pointer" onClick={() => setExpandedRow(expandedRow === specialist.id ? null : specialist.id)}>
+                  <tr key={specialist.id} className="hover:bg-[#00B4D8]/5 transition-colors group cursor-pointer" onClick={() => setExpandedRow(expandedRow === specialist.id ? null : specialist.id)}>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/30 flex items-center justify-center text-indigo-700 font-bold text-lg shadow-sm border border-indigo-200">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00B4D8]/20 to-[#0077B6]/30 flex items-center justify-center text-[#0077B6] font-bold text-lg shadow-sm border border-[#00B4D8]/20">
                           {specialist.firstName[0]}{specialist.lastName[0]}
                         </div>
                         <div>
@@ -159,7 +159,7 @@ const AdminVerifications = () => {
                           e.stopPropagation();
                           setExpandedRow(expandedRow === specialist.id ? null : specialist.id);
                         }}
-                        className="text-indigo-600 hover:text-indigo-800 font-bold text-sm inline-flex items-center gap-1 transition-colors bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-lg"
+                        className="text-[#00B4D8] hover:text-[#0077B6] font-bold text-sm inline-flex items-center gap-1 transition-colors bg-[#00B4D8]/10 hover:bg-[#00B4D8]/20 px-4 py-2 rounded-lg"
                       >
                         Assess Profile
                       </button>
@@ -212,7 +212,7 @@ const AdminVerifications = () => {
                     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
                       <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div className="flex items-center text-gray-800 font-bold">
-                          <DocumentIcon className="w-5 h-5 text-indigo-500 mr-2" />
+                          <DocumentIcon className="w-5 h-5 text-[#00B4D8] mr-2" />
                           Government ID
                         </div>
                         <span className="text-xs font-semibold text-gray-500 bg-gray-200 px-2 py-1 rounded">Confidential</span>
@@ -220,14 +220,14 @@ const AdminVerifications = () => {
                       <div className="p-8 flex-1 flex flex-col items-center justify-center min-h-[250px] bg-gradient-to-b from-white to-gray-50/50">
                         {specialist!.idDocumentUrl ? (
                           <div className="text-center group">
-                            <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                              <DocumentIcon className="w-10 h-10 text-indigo-500" />
+                            <div className="w-20 h-20 bg-[#00B4D8]/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                              <DocumentIcon className="w-10 h-10 text-[#00B4D8]" />
                             </div>
                             <p className="text-sm font-semibold text-gray-900 mb-1">Document Uploaded Successfully</p>
                             <p className="text-xs text-gray-500 mb-6">Stored securely in database</p>
                             <button
                               onClick={() => setViewingDocument({ type: 'id', url: specialist!.idDocumentUrl! })}
-                              className="bg-indigo-600 text-white hover:bg-indigo-700 px-6 py-2 rounded-full text-sm font-bold shadow-sm transition-colors"
+                              className="bg-[#00B4D8] text-white hover:bg-[#0077B6] px-6 py-2 rounded-full text-sm font-bold shadow-sm transition-colors transform hover:-translate-y-0.5"
                             >
                               View Full Document
                             </button>
@@ -242,7 +242,7 @@ const AdminVerifications = () => {
                     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
                       <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div className="flex items-center text-gray-800 font-bold">
-                          <DocumentIcon className="w-5 h-5 text-indigo-500 mr-2" />
+                          <DocumentIcon className="w-5 h-5 text-[#00B4D8] mr-2" />
                           Professional License
                         </div>
                         <span className="text-xs font-semibold text-gray-500 bg-gray-200 px-2 py-1 rounded">Confidential</span>
@@ -250,14 +250,14 @@ const AdminVerifications = () => {
                       <div className="p-8 flex-1 flex flex-col items-center justify-center min-h-[250px] bg-gradient-to-b from-white to-gray-50/50">
                         {specialist!.licenseDocumentUrl ? (
                           <div className="text-center group">
-                            <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                              <DocumentIcon className="w-10 h-10 text-indigo-500" />
+                            <div className="w-20 h-20 bg-[#00B4D8]/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                              <DocumentIcon className="w-10 h-10 text-[#00B4D8]" />
                             </div>
                             <p className="text-sm font-semibold text-gray-900 mb-1">Document Uploaded Successfully</p>
                             <p className="text-xs text-gray-500 mb-6">Stored securely in database</p>
                             <button
                               onClick={() => setViewingDocument({ type: 'license', url: specialist!.licenseDocumentUrl! })}
-                              className="bg-indigo-600 text-white hover:bg-indigo-700 px-6 py-2 rounded-full text-sm font-bold shadow-sm transition-colors"
+                              className="bg-[#00B4D8] text-white hover:bg-[#0077B6] px-6 py-2 rounded-full text-sm font-bold shadow-sm transition-colors transform hover:-translate-y-0.5"
                             >
                               View Full Document
                             </button>

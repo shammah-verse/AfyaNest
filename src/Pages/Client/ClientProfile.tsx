@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { authStore } from '@/stores/authStore';
-import { UserIcon } from '@heroicons/react/24/outline';
+import { UserIcon, CameraIcon, MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { supabase } from '@/lib/supabaseClient';
 
 const ClientProfile = () => {
@@ -8,6 +8,9 @@ const ClientProfile = () => {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [profilePicUrl, setProfilePicUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     firstName: user?.user_metadata?.firstName || '',
     lastName: user?.user_metadata?.lastName || '',
@@ -45,6 +48,17 @@ const ClientProfile = () => {
     };
     fetchProfile();
   }, [user]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setProfilePicUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -94,13 +108,40 @@ const ClientProfile = () => {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden font-inter">
       <div className="px-6 py-8 sm:p-10">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-[#00B4D8]/10">
-            <UserIcon className="w-8 h-8 text-[#00B4D8]" />
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8 text-center sm:text-left">
+          <div className="relative group cursor-pointer" onClick={() => fileInputRef.current?.click()}>
+            <div className="inline-flex items-center justify-center h-24 w-24 rounded-full bg-[#00B4D8]/10 overflow-hidden border-4 border-white shadow-sm group-hover:border-[#00B4D8]/30 transition-all">
+              {profilePicUrl ? (
+                <img src={profilePicUrl} alt="Profile" className="w-full h-full object-cover" />
+              ) : (
+                <UserIcon className="w-12 h-12 text-[#00B4D8]" />
+              )}
+            </div>
+            <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+              <CameraIcon className="w-8 h-8 text-white" />
+            </div>
+            <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" accept="image/*" />
           </div>
-          <div>
-            <h2 className="text-2xl font-bold text-[#0F172A] font-outfit">Profile Settings</h2>
-            <p className="text-gray-500">Update your personal information and preferences.</p>
+          <div className="flex-1 mt-2">
+            <h2 className="text-3xl font-bold text-[#0F172A] font-outfit">Profile Settings</h2>
+            <p className="text-gray-500 mt-1">Update your personal information and application preferences.</p>
+          </div>
+          
+          <div className="bg-gray-50 p-1.5 rounded-2xl flex items-center shadow-inner border border-gray-100">
+            <button 
+              type="button"
+              onClick={() => setTheme('light')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${theme === 'light' ? 'bg-white text-[#00B4D8] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <SunIcon className="w-4 h-4" /> Light
+            </button>
+            <button 
+              type="button"
+              onClick={() => setTheme('dark')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${theme === 'dark' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <MoonIcon className="w-4 h-4" /> Dark
+            </button>
           </div>
         </div>
 

@@ -145,19 +145,22 @@ const SpecialistDashboard = () => {
   };
 
   return (
-    <div>
+    <div className="font-inter animate-in fade-in duration-500">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-primary mb-2">Available Care Jobs</h1>
-        <p className="text-gray-600">Browse and apply to care requests that match your expertise</p>
+      <div className="mb-10 text-center sm:text-left">
+        <h1 className="text-4xl font-extrabold text-[#0F172A] mb-3 font-outfit">Available Care Jobs</h1>
+        <p className="text-gray-500 text-lg">Browse and apply to care requests that match your expertise</p>
         
         {isFreeUser && (
-          <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-sm text-blue-800">
-              <strong>Free Plan:</strong> You can see the first 5 jobs. 
+          <div className="mt-6 bg-[#00B4D8]/10 border border-[#00B4D8]/20 rounded-2xl p-5 flex items-start sm:items-center gap-4 transition-all hover:bg-[#00B4D8]/15">
+            <div className="shrink-0 mt-1 sm:mt-0 p-2 bg-[#00B4D8]/20 rounded-full">
+              <LockClosedIcon className="w-6 h-6 text-[#00B4D8]" />
+            </div>
+            <p className="text-sm text-gray-700 font-medium">
+              <strong className="text-[#0F172A] block sm:inline">Free Plan Active.</strong> You can see the first 5 jobs. 
               <button
                 onClick={handleUpgrade}
-                className="ml-2 font-semibold text-primary hover:underline"
+                className="mt-2 sm:mt-0 sm:ml-2 font-bold text-[#00B4D8] hover:text-[#0077B6] underline decoration-[#00B4D8]/30 hover:decoration-[#0077B6] transition-all"
               >
                 Upgrade to Premium ($3/mo)
               </button>

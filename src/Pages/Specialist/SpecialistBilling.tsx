@@ -60,12 +60,12 @@ const SpecialistBilling = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8">
+    <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 animate-in fade-in slide-in-from-bottom-4 duration-500 font-inter">
       {/* Header */}
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold text-primary mb-2">Premium Subscription</h1>
-        <p className="text-gray-600 text-lg">
-          Unlock unlimited job listings and exclusive features
+      <div className="text-center mb-16">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] mb-4 font-outfit">Premium Subscription</h1>
+        <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto">
+          Unlock unlimited job listings and exclusive features to grow your caregiving career.
         </p>
       </div>
 
@@ -90,59 +90,66 @@ const SpecialistBilling = () => {
       )}
 
       {/* Pricing Card */}
-      <div className="grid lg:grid-cols-2 gap-8 items-center">
+      <div className="grid lg:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
         {/* Current Plan Info */}
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">What's Included?</h2>
-          <ul className="space-y-3">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col justify-center">
+          <h2 className="text-2xl font-bold text-[#0F172A] mb-6 font-outfit">What's Included?</h2>
+          <ul className="space-y-4">
             {features.map((feature, idx) => (
-              <li key={idx} className="flex items-center">
-                <CheckCircleIcon className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
-                <span className="text-gray-700">{feature}</span>
+              <li key={idx} className="flex items-center group">
+                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#00B4D8]/10 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                  <CheckCircleIcon className="w-4 h-4 text-[#00B4D8]" />
+                </div>
+                <span className="text-gray-700 font-medium group-hover:text-[#0F172A] transition-colors">{feature}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Pricing Section */}
-        <div className="bg-white border-2 border-primary rounded-lg p-8 text-center">
-          <div className="mb-6">
-            <p className="text-gray-600 mb-2">Monthly subscription</p>
-            <div className="text-5xl font-bold text-primary mb-2">
-              $3<span className="text-2xl text-gray-600">/mo</span>
+        <div className="bg-gradient-to-br from-[#00B4D8] to-[#0077B6] rounded-3xl p-8 sm:p-10 text-center shadow-xl shadow-[#00B4D8]/20 relative overflow-hidden h-full flex flex-col justify-center transform hover:-translate-y-1 transition-transform duration-300">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0F172A]/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+          
+          <div className="relative z-10">
+            <div className="inline-block px-4 py-1.5 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-bold tracking-wide uppercase mb-6 shadow-sm">
+              Premium Plan
             </div>
-            <p className="text-sm text-gray-500">Billed monthly</p>
+            <div className="mb-8">
+              <div className="text-6xl font-extrabold text-white mb-2 flex justify-center items-start">
+                <span className="text-3xl mt-2 mr-1">$</span>3<span className="text-2xl text-white/70 mt-6 ml-1">/mo</span>
+              </div>
+              <p className="text-white/80 font-medium">Billed monthly, cancel anytime</p>
+            </div>
+
+            {isPremium ? (
+              <button
+                onClick={handleManageSubscription}
+                disabled={isProcessing}
+                className="w-full bg-white text-[#0077B6] py-4 px-6 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors disabled:opacity-50 shadow-lg flex items-center justify-center"
+              >
+                {isProcessing ? 'Loading...' : 'Manage Subscription'}
+              </button>
+            ) : (
+              <button
+                onClick={handleUpgrade}
+                disabled={isProcessing}
+                className="w-full bg-white text-[#0077B6] py-4 px-6 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors disabled:opacity-50 shadow-lg flex items-center justify-center group"
+              >
+                {isProcessing ? 'Processing...' : 'Upgrade to Premium'}
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            )}
           </div>
-
-          {isPremium ? (
-            <button
-              onClick={handleManageSubscription}
-              disabled={isProcessing}
-              className="w-full bg-gray-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              {isProcessing ? 'Loading...' : 'Manage Subscription'}
-            </button>
-          ) : (
-            <button
-              onClick={handleUpgrade}
-              disabled={isProcessing}
-              className="w-full bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-[#158ace] transition-colors disabled:opacity-50"
-            >
-              {isProcessing ? 'Processing...' : 'Upgrade to Premium'}
-            </button>
-          )}
-
-          <p className="text-xs text-gray-500 mt-4">
-            Cancel anytime from your billing portal
-          </p>
         </div>
       </div>
 
       {/* Free Plan Info */}
-      <div className="mt-12 bg-gray-50 rounded-lg p-6">
-        <h3 className="font-semibold text-gray-900 mb-2">Free Plan</h3>
-        <p className="text-sm text-gray-600">
-          Starting as a free member, you can view the first 5 job listings. Upgrade to premium to access unlimited jobs and additional features.
+      <div className="mt-16 text-center">
+        <p className="text-gray-500 font-medium">
+          Not ready? <span className="text-[#00B4D8] font-bold">Start as a free member.</span> View up to 5 job listings before deciding to upgrade.
         </p>
       </div>
 
