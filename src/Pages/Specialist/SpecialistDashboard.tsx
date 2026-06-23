@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { authStore } from '@/stores/authStore';
 import { SpecialistProfile, SubscriptionStatus, JobPosting } from '@/types';
 import { supabase } from '@/lib/supabaseClient';
-import { StarIcon, MapPinIcon, CalendarIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import { StarIcon, MapPinIcon, CalendarIcon, LockClosedIcon, XMarkIcon, DocumentTextIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 
 const SpecialistDashboard = () => {
   const navigate = useNavigate();
@@ -124,20 +125,34 @@ const SpecialistDashboard = () => {
 
   const isFreeUser = specialistUser?.subscriptionStatus === SubscriptionStatus.FREE;
 
-  const handleApplyJob = async (jobId: string) => {
+  const [selectedJob, setSelectedJob] = useState<JobPosting | null>(null);
+  const [applicationStep, setApplicationStep] = useState<number>(0);
+  const [coverLetter, setCoverLetter] = useState('');
+
+  const handleApplyJob = async () => {
+    if (!selectedJob) return;
     try {
       try {
-        const { error } = await supabase.from('job_applications').insert({ job_id: jobId, specialist_id: specialistUser.id });
+        const { error } = await supabase.from('job_applications').insert({ 
+          job_id: selectedJob.id, 
+          specialist_id: specialistUser.id,
+          cover_letter: coverLetter
+        });
         if (error) throw error;
       } catch {
         // Mock successful application if backend is offline
         await new Promise(resolve => setTimeout(resolve, 800));
       }
-      // You could show a success toast here
-      alert('Application submitted successfully!');
+      setApplicationStep(2); // Success step
     } catch (err) {
       alert('Failed to apply for this job');
     }
+  };
+
+  const closeJobDetails = () => {
+    setSelectedJob(null);
+    setApplicationStep(0);
+    setCoverLetter('');
   };
 
   const handleUpgrade = () => {
@@ -264,18 +279,151 @@ const SpecialistDashboard = () => {
                         Unlock with Premium
                       </button>
                     ) : (
+                    <div className="flex gap-2">
                       <button
-                        onClick={() => handleApplyJob(job.id)}
+                        onClick={() => {
+                          setSelectedJob(job);
+                          setApplicationStep(0);
+                        }}
+                        className="w-full py-3 px-4 bg-white border-2 border-[#00B4D8] text-[#0077B6] rounded-xl font-bold hover:bg-[#00B4D8]/10 transition-colors shadow-sm"
+                      >
+                        View Details
+                      </button>
+                      <button
+                        onClick={() => {
+                          setSelectedJob(job);
+                          setApplicationStep(1);
+                        }}
                         className="w-full py-3 px-4 bg-gradient-to-r from-[#00B4D8] to-[#0077b6] text-white rounded-xl font-bold hover:from-[#0077b6] hover:to-[#023e8a] transition-all transform hover:-translate-y-0.5 shadow-md"
                       >
                         Apply Now
                       </button>
+                    </div>
                     )}
                   </div>
                 </div>
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Job Details & Application Modal */}
+      {selectedJob && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            {/* Header */}
+            <div className="relative h-48 bg-gray-900">
+              <img src={(selectedJob as any).imageUrl} alt={selectedJob.title} className="w-full h-full object-cover opacity-50" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+              <button
+                onClick={closeJobDetails}
+                className="absolute top-4 right-4 w-10 h-10 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors"
+              >
+                <XMarkIcon className="w-6 h-6" />
+              </button>
+              <div className="absolute bottom-6 left-6 right-6">
+                <span className="px-3 py-1 bg-[#00B4D8] text-white text-xs font-bold rounded-full shadow-lg mb-3 inline-block">
+                  {selectedJob.serviceType.replace('_', ' ')}
+                </span>
+                <h2 className="text-3xl font-bold text-white font-outfit">{selectedJob.title}</h2>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="p-8 overflow-y-auto flex-1 bg-gray-50">
+              {applicationStep === 0 && (
+                <div className="animate-in slide-in-from-right-4 fade-in duration-300">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm mb-6">
+                    <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                      <DocumentTextIcon className="w-5 h-5 text-[#00B4D8]" />
+                      Job Description
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed">{selectedJob.description}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                      <p className="text-sm font-semibold text-gray-500 mb-1">Location</p>
+                      <p className="text-gray-900 font-bold flex items-center gap-2">
+                        <MapPinIcon className="w-4 h-4 text-[#00B4D8]" />
+                        {selectedJob.location}
+                      </p>
+                    </div>
+                    <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                      <p className="text-sm font-semibold text-gray-500 mb-1">Pay Rate</p>
+                      <p className="text-[#00B4D8] font-bold text-lg">${selectedJob.hourlyRate.toFixed(2)}/hr</p>
+                    </div>
+                    <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm col-span-2">
+                      <p className="text-sm font-semibold text-gray-500 mb-1">Schedule</p>
+                      <p className="text-gray-900 font-bold flex items-center gap-2">
+                        <CalendarIcon className="w-4 h-4 text-[#00B4D8]" />
+                        {new Date(selectedJob.startDate).toLocaleDateString()} - {new Date(selectedJob.endDate).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setApplicationStep(1)}
+                    className="w-full py-4 px-6 bg-gradient-to-r from-[#00B4D8] to-[#0077B6] text-white rounded-xl font-bold text-lg hover:shadow-lg transition-all transform hover:-translate-y-1"
+                  >
+                    Proceed to Application
+                  </button>
+                </div>
+              )}
+
+              {applicationStep === 1 && (
+                <div className="animate-in slide-in-from-right-4 fade-in duration-300 h-full flex flex-col">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Submit Your Application</h3>
+                    <p className="text-gray-500 text-sm">Tell the client why you're a great fit for this position.</p>
+                  </div>
+                  
+                  <div className="flex-1">
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Cover Letter / Message</label>
+                    <textarea 
+                      rows={6}
+                      value={coverLetter}
+                      onChange={(e) => setCoverLetter(e.target.value)}
+                      placeholder="Highlight your relevant experience..."
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#00B4D8] focus:ring-2 focus:ring-[#00B4D8]/20 outline-none transition-all resize-none shadow-sm"
+                    ></textarea>
+                  </div>
+
+                  <div className="mt-8 flex gap-4">
+                    <button
+                      onClick={() => setApplicationStep(0)}
+                      className="flex-1 py-3 px-4 bg-white border border-gray-200 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-colors"
+                    >
+                      Back
+                    </button>
+                    <button
+                      onClick={handleApplyJob}
+                      className="flex-1 py-3 px-4 bg-[#00B4D8] text-white rounded-xl font-bold hover:bg-[#0077B6] transition-colors shadow-md"
+                    >
+                      Submit Application
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {applicationStep === 2 && (
+                <div className="animate-in zoom-in-95 fade-in duration-500 flex flex-col items-center justify-center text-center py-12">
+                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                    <CheckCircleIcon className="w-10 h-10 text-green-500" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Application Submitted!</h3>
+                  <p className="text-gray-500 max-w-sm mb-8">Your application has been sent to the client. You will be notified if they accept your request.</p>
+                  <button
+                    onClick={closeJobDetails}
+                    className="py-3 px-8 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition-colors"
+                  >
+                    Back to Jobs
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>
