@@ -6,7 +6,7 @@ import { EnvelopeIcon, PhoneIcon, ChevronDownIcon, UserGroupIcon, MapPinIcon, Do
 const AdminClients = () => {
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
   
-  const { data: clients, isLoading } = useQuery({
+  const { data: clients, isLoading, refetch } = useQuery({
     queryKey: ['admin-clients'],
     queryFn: async () => {
       try {
@@ -22,6 +22,29 @@ const AdminClients = () => {
       }
     }
   });
+
+  const handleSuspend = async (clientId: string, currentStatus: string) => {
+    const newStatus = currentStatus === 'Suspended' ? 'Active' : 'Suspended';
+    try {
+      const { error } = await supabase.from('client_profiles').update({ status: newStatus }).eq('id', clientId);
+      if (error) throw error;
+      refetch();
+    } catch (err) {
+      alert(`Failed to update status to ${newStatus}. Note: requires Supabase 'status' column.`);
+    }
+  };
+
+  const handleDelete = async (clientId: string) => {
+    if (!window.confirm('Are you sure you want to delete this client?')) return;
+    try {
+      const { error } = await supabase.from('client_profiles').delete().eq('id', clientId);
+      if (error) throw error;
+      setExpandedRow(null);
+      refetch();
+    } catch (err) {
+      alert('Failed to delete client.');
+    }
+  };
 
   if (isLoading) {
     return <div className="text-center py-12 text-gray-500 animate-pulse">Loading clients database...</div>;
@@ -153,10 +176,16 @@ const AdminClients = () => {
                       View Full History
                     </button>
                     <div className="flex gap-2">
-                      <button className="flex-1 py-2.5 bg-white border border-amber-200 hover:bg-amber-50 text-amber-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
-                        Suspend
+                      <button 
+                        onClick={() => handleSuspend(client.id, client.status)}
+                        className="flex-1 py-2.5 bg-white border border-amber-200 hover:bg-amber-50 text-amber-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center"
+                      >
+                        {client.status === 'Suspended' ? 'Unsuspend' : 'Suspend'}
                       </button>
-                      <button className="flex-1 py-2.5 bg-white border border-red-200 hover:bg-red-50 text-red-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center">
+                      <button 
+                        onClick={() => handleDelete(client.id)}
+                        className="flex-1 py-2.5 bg-white border border-red-200 hover:bg-red-50 text-red-600 font-bold rounded-lg transition-colors text-sm shadow-sm flex justify-center items-center"
+                      >
                         Delete
                       </button>
                     </div>

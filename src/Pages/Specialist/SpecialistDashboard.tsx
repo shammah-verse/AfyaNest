@@ -165,27 +165,45 @@ const SpecialistDashboard = () => {
       <div className="mb-10 text-center sm:text-left">
         <h1 className="text-4xl font-extrabold text-[#0F172A] mb-3 font-outfit">Available Care Jobs</h1>
         <p className="text-gray-500 text-lg">Browse and apply to care requests that match your expertise</p>
-        
-        {isFreeUser && (
-          <div className="mt-6 bg-[#00B4D8]/10 border border-[#00B4D8]/20 rounded-2xl p-5 flex items-start sm:items-center gap-4 transition-all hover:bg-[#00B4D8]/15">
-            <div className="shrink-0 mt-1 sm:mt-0 p-2 bg-[#00B4D8]/20 rounded-full">
-              <LockClosedIcon className="w-6 h-6 text-[#00B4D8]" />
-            </div>
-            <p className="text-sm text-gray-700 font-medium">
-              <strong className="text-[#0F172A] block sm:inline">Free Plan Active.</strong> You can see the first 5 jobs. 
-              <button
-                onClick={handleUpgrade}
-                className="mt-2 sm:mt-0 sm:ml-2 font-bold text-[#00B4D8] hover:text-[#0077B6] underline decoration-[#00B4D8]/30 hover:decoration-[#0077B6] transition-all"
-              >
-                Upgrade to Premium ($3/mo)
-              </button>
-              {' '}for unlimited access.
-            </p>
-          </div>
-        )}
       </div>
 
-      {/* Loading State */}
+      {specialistUser?.verificationStatus !== 'APPROVED' ? (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-8 text-center animate-in zoom-in-95 duration-500">
+          <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <DocumentTextIcon className="w-8 h-8 text-amber-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2 font-outfit">Account Verification Pending</h2>
+          <p className="text-gray-600 max-w-md mx-auto mb-6">
+            Your uploaded documents are currently being reviewed by our administrators. Once your account is verified, you will be able to view and apply for available care jobs.
+          </p>
+          <button
+            onClick={() => navigate('/specialist/onboarding')}
+            className="py-3 px-6 bg-white border border-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-50 transition-colors shadow-sm"
+          >
+            Review My Documents
+          </button>
+        </div>
+      ) : (
+        <>
+          {isFreeUser && (
+            <div className="mb-8 bg-[#00B4D8]/10 border border-[#00B4D8]/20 rounded-2xl p-5 flex items-start sm:items-center gap-4 transition-all hover:bg-[#00B4D8]/15">
+              <div className="shrink-0 mt-1 sm:mt-0 p-2 bg-[#00B4D8]/20 rounded-full">
+                <LockClosedIcon className="w-6 h-6 text-[#00B4D8]" />
+              </div>
+              <p className="text-sm text-gray-700 font-medium">
+                <strong className="text-[#0F172A] block sm:inline">Free Plan Active.</strong> You can see the first 5 jobs. 
+                <button
+                  onClick={handleUpgrade}
+                  className="mt-2 sm:mt-0 sm:ml-2 font-bold text-[#00B4D8] hover:text-[#0077B6] underline decoration-[#00B4D8]/30 hover:decoration-[#0077B6] transition-all"
+                >
+                  Upgrade to Premium ($3/mo)
+                </button>
+                {' '}for unlimited access.
+              </p>
+            </div>
+          )}
+
+          {/* Loading State */}
       {isLoading && (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
@@ -425,6 +443,8 @@ const SpecialistDashboard = () => {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
