@@ -90,7 +90,7 @@ const LoginPage = () => {
         />
         <div className="absolute bottom-0 left-0 p-16 z-20 text-white animate-in slide-in-from-bottom-8 duration-1000">
           <Link to="/" className="text-4xl font-bold font-outfit tracking-wider mb-6 block hover:text-[#e0f2fe] transition-colors">AfyaNest.</Link>
-          <h2 className="text-5xl font-bold font-outfit mb-6 leading-tight">Welcome back to<br/>premium care.</h2>
+          <h2 className="text-5xl font-bold font-outfit mb-6 leading-tight">AfyaNest.<br/>Your care, simplified.</h2>
           <p className="text-lg text-gray-200 max-w-md">Sign in to access your dashboard, manage your appointments, and connect with top specialists instantly.</p>
         </div>
       </div>
