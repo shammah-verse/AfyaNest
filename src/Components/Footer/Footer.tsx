@@ -1,11 +1,16 @@
 import { FooterData } from '../Shared/Consts';
 import ContactDiv from './ContactDiv';
 import { Link } from 'react-router-dom';
+import { BsFacebook, BsInstagram, BsLinkedin, BsTwitter } from 'react-icons/bs';
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-br from-[#e0f0ff] to-[#aed4ff] mt-20 pt-16 pb-8 px-6 md:px-16 border-t border-[#00B4D8]/20 font-inter">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12 md:gap-16">
+    <footer className="relative bg-gradient-to-b from-[#f8fafc] to-[#e0f2fe] mt-20 pt-20 pb-8 px-6 md:px-16 border-t border-[#00B4D8]/20 font-inter overflow-hidden">
+      {/* Decorative Blur Elements */}
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00B4D8]/5 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2"></div>
+      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#0077B6]/5 rounded-full blur-[80px] pointer-events-none transform translate-x-1/3 translate-y-1/3"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12 md:gap-16">
         <div className="flex-1 max-w-sm">
           <Link to="/" className="inline-block mb-6 group">
             <img width={140} src={FooterData.logo} alt="AfyaNest Logo" className="group-hover:opacity-80 transition-opacity transform group-hover:scale-105 duration-300" />
@@ -67,18 +72,27 @@ const Footer = () => {
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-[#00B4D8]/20 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-gray-600 text-sm">
+      <div className="relative z-10 max-w-7xl mx-auto mt-16 pt-8 border-t border-[#00B4D8]/20 flex flex-col md:flex-row items-center justify-between gap-6">
+        <p className="text-gray-600 text-sm font-medium">
           &copy; {new Date().getFullYear()} AfyaNest. All rights reserved.
         </p>
         <div className="flex gap-4">
-          {/* Social mock icons */}
-          {['twitter', 'facebook', 'instagram', 'linkedin'].map((social) => (
-            <a key={social} href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0077B6] hover:bg-[#00B4D8] hover:text-white transition-all transform hover:-translate-y-1 shadow-sm">
-              <span className="sr-only">{social}</span>
-              <div className="w-4 h-4 bg-current rounded-sm"></div>
-            </a>
-          ))}
+          <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0077B6] hover:bg-[#00B4D8] hover:text-white transition-all transform hover:-translate-y-1 shadow-sm border border-[#00B4D8]/10">
+            <span className="sr-only">Twitter</span>
+            <BsTwitter className="w-4 h-4" />
+          </a>
+          <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0077B6] hover:bg-[#00B4D8] hover:text-white transition-all transform hover:-translate-y-1 shadow-sm border border-[#00B4D8]/10">
+            <span className="sr-only">Facebook</span>
+            <BsFacebook className="w-4 h-4" />
+          </a>
+          <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0077B6] hover:bg-[#00B4D8] hover:text-white transition-all transform hover:-translate-y-1 shadow-sm border border-[#00B4D8]/10">
+            <span className="sr-only">Instagram</span>
+            <BsInstagram className="w-4 h-4" />
+          </a>
+          <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#0077B6] hover:bg-[#00B4D8] hover:text-white transition-all transform hover:-translate-y-1 shadow-sm border border-[#00B4D8]/10">
+            <span className="sr-only">LinkedIn</span>
+            <BsLinkedin className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </footer>
