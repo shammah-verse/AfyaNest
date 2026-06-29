@@ -18,7 +18,7 @@ import AdminClients from '@/Pages/Admin/AdminClients';
 import ClientLayout from '@/Pages/Client/ClientLayout';
 import ClientDashboard from '@/Pages/Client/ClientDashboard';
 import ClientOnboarding from '@/Pages/Client/ClientOnboarding';
-import ClientProfile from '@/Pages/Client/ClientProfile';
+
 
 export const router = createBrowserRouter(
   [
@@ -32,7 +32,11 @@ export const router = createBrowserRouter(
         },
         {
           path: 'services',
-          element: <ServicesPage />,
+          element: (
+            <ProtectedRoute>
+              <ServicesPage />
+            </ProtectedRoute>
+          ),
         },
         {
           path: 'login',
@@ -44,7 +48,11 @@ export const router = createBrowserRouter(
         },
         {
           path: 'request-care',
-          element: <CareRequestPage />,
+          element: (
+            <ProtectedRoute>
+              <CareRequestPage />
+            </ProtectedRoute>
+          ),
         },
       ],
     },
@@ -123,10 +131,6 @@ export const router = createBrowserRouter(
         {
           path: 'dashboard',
           element: <ClientDashboard />,
-        },
-        {
-          path: 'profile',
-          element: <ClientProfile />,
         },
       ],
     },

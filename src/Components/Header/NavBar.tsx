@@ -10,6 +10,7 @@ import useMediaQuery from '@/Hooks/useMediaQuery';
 
 import Links from './Links';
 import Button from '../UI/Button';
+import ProfileSettingsModal from './ProfileSettingsModal';
 
 type Props = {
   flexBetween: string;
@@ -20,6 +21,7 @@ type Props = {
 const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
   const [isMenuToggled, setIsMenuToggled] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const isAboveMediumScreens = useMediaQuery('(min-width: 900px)');
   
@@ -87,7 +89,7 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
                       <Squares2X2Icon className="w-5 h-5" /> Dashboard
                     </button>
                     {user?.user_metadata?.role === 'CLIENT' && (
-                      <button onClick={() => { setIsDropdownOpen(false); navigate('/client/profile'); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#00B4D8] flex items-center gap-2 transition-colors">
+                      <button onClick={() => { setIsDropdownOpen(false); setIsProfileModalOpen(true); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#00B4D8] flex items-center gap-2 transition-colors">
                         <Cog6ToothIcon className="w-5 h-5" /> Profile Settings
                       </button>
                     )}
@@ -140,7 +142,7 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
                   <Squares2X2Icon className="w-5 h-5" /> Dashboard
                 </button>
                 {user?.user_metadata?.role === 'CLIENT' && (
-                  <button onClick={() => { setIsMenuToggled(false); navigate('/client/profile'); }} className="w-full text-left py-2 text-gray-700 hover:text-[#00B4D8] flex items-center gap-2 font-medium">
+                  <button onClick={() => { setIsMenuToggled(false); setIsProfileModalOpen(true); }} className="w-full text-left py-2 text-gray-700 hover:text-[#00B4D8] flex items-center gap-2 font-medium">
                     <Cog6ToothIcon className="w-5 h-5" /> Profile Settings
                   </button>
                 )}
@@ -154,6 +156,12 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
           </div>
         </div>
       )}
+      
+      {/* Profile Settings Modal */}
+      <ProfileSettingsModal 
+        isOpen={isProfileModalOpen} 
+        onClose={() => setIsProfileModalOpen(false)} 
+      />
     </nav>
   );
 };

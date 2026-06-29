@@ -60,7 +60,12 @@ const SpecialistBilling = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 animate-in fade-in slide-in-from-bottom-4 duration-500 font-inter">
+    <div className="relative min-h-screen bg-gray-50 py-12 px-4 sm:px-6 animate-in fade-in slide-in-from-bottom-4 duration-500 font-inter overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#00B4D8]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#0077B6]/10 rounded-full blur-[120px] pointer-events-none" />
+      
+      <div className="relative z-10 max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] mb-4 font-outfit">Premium Subscription</h1>
@@ -154,8 +159,8 @@ const SpecialistBilling = () => {
       </div>
 
       {/* FAQ Section */}
-      <div className="mt-12">
-        <h2 className="text-2xl font-bold text-primary mb-6">Frequently Asked Questions</h2>
+      <div className="mt-20 max-w-3xl mx-auto">
+        <h2 className="text-3xl font-extrabold text-[#0F172A] mb-8 text-center font-outfit">Frequently Asked Questions</h2>
         <div className="space-y-4">
           {[
             {
@@ -171,12 +176,14 @@ const SpecialistBilling = () => {
               a: 'Yes, all payments are processed securely through Stripe, a PCI-compliant payment processor.',
             },
           ].map((item, idx) => (
-            <div key={idx} className="border border-gray-200 rounded-lg p-4">
-              <p className="font-semibold text-gray-900 mb-2">{item.q}</p>
-              <p className="text-sm text-gray-600">{item.a}</p>
+            <div key={idx} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow group">
+              <p className="font-bold text-gray-900 mb-2 font-outfit text-lg group-hover:text-[#00B4D8] transition-colors">{item.q}</p>
+              <p className="text-sm text-gray-500 leading-relaxed">{item.a}</p>
             </div>
           ))}
         </div>
+      </div>
+      
       </div>
     </div>
   );

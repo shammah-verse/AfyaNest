@@ -234,92 +234,88 @@ const SpecialistDashboard = () => {
             return (
               <div
                 key={job.id}
-                className={`bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group flex flex-col overflow-hidden border border-gray-100 ${
-                  isLocked ? 'backdrop-blur-sm opacity-50 cursor-not-allowed' : ''
-                }`}
-                style={isLocked ? { backgroundColor: 'rgba(255, 255, 255, 0.9)' } : {}}
+                className="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 group flex flex-col overflow-hidden border border-gray-100 relative"
               >
                 {/* Card Image */}
-                <div className="h-48 w-full overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
-                  <img src={(job as any).imageUrl} alt={job.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
-                  <div className="absolute bottom-4 left-4 z-20">
-                    <span className="px-3 py-1 bg-[#00B4D8] text-white text-xs font-bold rounded-full shadow-lg">
+                <div className="h-52 w-full overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 to-transparent z-10 transition-opacity group-hover:opacity-90"></div>
+                  <img src={(job as any).imageUrl} alt={job.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out" />
+                  <div className="absolute bottom-4 left-4 z-20 flex gap-2">
+                    <span className="px-3 py-1.5 bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold rounded-xl shadow-lg">
                       {job.serviceType.replace('_', ' ')}
                     </span>
                   </div>
                 </div>
 
                 {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col">
+                <div className="p-6 flex-1 flex flex-col relative z-0">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900 font-outfit line-clamp-1">{job.title}</h3>
+                      <h3 className="text-xl font-extrabold text-[#0F172A] font-outfit line-clamp-1 group-hover:text-[#00B4D8] transition-colors">{job.title}</h3>
                     </div>
-                    {!isLocked && job.applicants?.length > 0 && (
-                      <div className="flex items-center text-yellow-500">
+                    {job.applicants?.length > 0 && (
+                      <div className="flex items-center text-amber-500 bg-amber-50 px-2 py-1 rounded-lg">
                         <StarIcon className="w-4 h-4" />
-                        <span className="text-xs ml-1">{job.applicants.length}</span>
+                        <span className="text-xs font-bold ml-1">{job.applicants.length}</span>
                       </div>
                     )}
                   </div>
 
-                  <p className="text-gray-700 text-sm mb-4 line-clamp-2">{job.description}</p>
+                  <p className="text-gray-500 text-sm mb-5 line-clamp-2 leading-relaxed">{job.description}</p>
 
                   {/* Job Details */}
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <MapPinIcon className="w-4 h-4 mr-2" />
+                  <div className="space-y-3 mb-5 bg-gray-50/50 p-4 rounded-2xl border border-gray-50">
+                    <div className="flex items-center text-sm font-medium text-gray-700">
+                      <MapPinIcon className="w-4 h-4 mr-3 text-[#00B4D8]" />
                       {job.location}
                     </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <CalendarIcon className="w-4 h-4 mr-2" />
+                    <div className="flex items-center text-sm font-medium text-gray-700">
+                      <CalendarIcon className="w-4 h-4 mr-3 text-[#00B4D8]" />
                       {new Date(job.startDate).toLocaleDateString()} -{' '}
                       {new Date(job.endDate).toLocaleDateString()}
                     </div>
                   </div>
 
                   {/* Rate */}
-                  <div className="mb-4 pt-3 border-t border-gray-200">
-                    <p className="text-lg font-bold text-primary">
-                      ${job.hourlyRate.toFixed(2)}/hr
+                  <div className="mb-5 pt-4 border-t border-gray-100 flex justify-between items-end">
+                    <p className="text-sm font-semibold text-gray-500">Hourly Rate</p>
+                    <p className="text-2xl font-extrabold text-[#0F172A]">
+                      ${job.hourlyRate.toFixed(2)}<span className="text-base text-gray-400 font-medium">/hr</span>
                     </p>
                   </div>
 
-                  {/* Action Button or Lock Icon */}
+                  {/* Action Button */}
                   <div className="mt-auto">
-                    {isLocked ? (
-                      <button
-                        onClick={handleUpgrade}
-                        className="w-full py-3 px-4 bg-secondary/20 text-primary rounded-xl font-bold hover:bg-secondary/30 transition-colors flex items-center justify-center shadow-sm"
-                      >
-                        <LockClosedIcon className="w-5 h-5 mr-2" />
-                        Unlock with Premium
-                      </button>
-                    ) : (
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => {
-                          setSelectedJob(job);
-                          setApplicationStep(0);
-                        }}
-                        className="w-full py-3 px-4 bg-white border-2 border-[#00B4D8] text-[#0077B6] rounded-xl font-bold hover:bg-[#00B4D8]/10 transition-colors shadow-sm"
-                      >
-                        View Details
-                      </button>
-                      <button
-                        onClick={() => {
-                          setSelectedJob(job);
-                          setApplicationStep(1);
-                        }}
-                        className="w-full py-3 px-4 bg-gradient-to-r from-[#00B4D8] to-[#0077b6] text-white rounded-xl font-bold hover:from-[#0077b6] hover:to-[#023e8a] transition-all transform hover:-translate-y-0.5 shadow-md"
-                      >
-                        Apply Now
-                      </button>
-                    </div>
-                    )}
+                    <button
+                      onClick={() => {
+                        setSelectedJob(job);
+                        setApplicationStep(0);
+                      }}
+                      className="w-full py-3.5 px-4 bg-gray-900 text-white rounded-xl font-bold hover:bg-black transition-colors shadow-md flex items-center justify-center gap-2"
+                    >
+                      View Details & Apply
+                    </button>
                   </div>
                 </div>
+
+                {/* Locked Overlay */}
+                {isLocked && (
+                  <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 bg-white/40 backdrop-blur-[6px] animate-in fade-in duration-500">
+                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 shadow-xl border border-gray-100">
+                      <LockClosedIcon className="w-8 h-8 text-[#0F172A]" />
+                    </div>
+                    <h4 className="text-xl font-extrabold text-[#0F172A] mb-2 text-center font-outfit">Premium Job</h4>
+                    <p className="text-gray-800 font-medium text-center text-sm mb-6 drop-shadow-sm">
+                      Upgrade to unlock this and many other premium care opportunities.
+                    </p>
+                    <button
+                      onClick={handleUpgrade}
+                      className="w-full py-3.5 px-4 bg-gradient-to-r from-[#00B4D8] to-[#0077B6] text-white rounded-xl font-bold hover:from-[#0077B6] hover:to-[#023E8A] transition-all transform hover:-translate-y-0.5 shadow-xl shadow-[#00B4D8]/20"
+                    >
+                      Unlock with Premium
+                    </button>
+                  </div>
+                )}
               </div>
             );
           })}

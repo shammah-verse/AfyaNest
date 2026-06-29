@@ -37,6 +37,7 @@ export interface SpecialistProfile extends User {
   idDocumentUrl?: string;
   bio?: string;
   yearsOfExperience?: number;
+  status?: 'Active' | 'Suspended';
 }
 
 export interface ClientProfile extends User {
@@ -44,6 +45,7 @@ export interface ClientProfile extends User {
   city?: string;
   state?: string;
   zipCode?: string;
+  status?: 'Active' | 'Suspended';
 }
 
 export interface AdminProfile extends User {
